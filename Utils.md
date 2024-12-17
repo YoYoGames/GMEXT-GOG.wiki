@@ -1,248 +1,258 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Utils">Utils
+# **Utils**
 
-  This is a module for managing various aspects of the framework (ie.: overlay, images, services...).
+This is a module for managing various aspects of the framework (i.e.: overlay, images, services...).
 
 ## Functions
 
-  The following functions are provided to interact with this module:
+The following functions are provided to interact with this module:
 
-* [GOG_Utils_DisableOverlayPopups](#GOG_Utils_DisableOverlayPopups)
-* [GOG_Utils_GetGogServicesConnectionState](#GOG_Utils_GetGogServicesConnectionState)
-* [GOG_Utils_GetImageRGBA](#GOG_Utils_GetImageRGBA)
-* [GOG_Utils_GetImageSize](#GOG_Utils_GetImageSize)
-* [GOG_Utils_GetOverlayState](#GOG_Utils_GetOverlayState)
-* [GOG_Utils_IsOverlayVisible](#GOG_Utils_IsOverlayVisible)
-* [GOG_Utils_ShowOverlayWithWebPage](# GOG_Utils_ShowOverlayWithWebPage)
+* [GOG_Utils_DisableOverlayPopups](utils#gog_utils_disableoverlaypopups)
+* [GOG_Utils_GetGogServicesConnectionState](utils#gog_utils_getgogservicesconnectionstate)
+* [GOG_Utils_GetImageRGBA](utils#gog_utils_getimagergba)
+* [GOG_Utils_GetImageSize](utils#gog_utils_getimagesize)
+* [GOG_Utils_GetOverlayState](utils#gog_utils_getoverlaystate)
+* [GOG_Utils_IsOverlayVisible](utils#gog_utils_isoverlayvisible)
+* [GOG_Utils_ShowOverlayWithWebPage](utils#gog_utils_showoverlaywithwebpage)
 
 ## Constants
 
-  This module exposes the following constants:
+This module exposes the following constants:
 
-* [OverlayState](#OverlayState)
-* [ServicesConnectionState](#ServicesConnectionState)
+* [OverlayState](utils#overlaystate)
+* [ServicesConnectionState](utils#servicesconnectionstate)
 
+## Structs
 
-<br><br>
+This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
+
+* [Size](utils#size)
+
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Utils_DisableOverlayPopups">GOG_Utils_DisableOverlayPopups
+# GOG_Utils_DisableOverlayPopups
 
-  Disable overlay pop-up notifications.
-  Hides overlay pop-up notifications based on the group specified below:
+This function disables overlay pop-up notifications.
+It hides overlay pop-up notifications based on the group specified below:
 
 * `"chat_message"` - New chat messages received.
 * `"friend_invitation"` - Friend request received, new user added to the friend list.
 * `"game_invitation"` - Game invitation sent or received.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> For this call to work, the overlay needs to be initialized first. To check whether the overlay is initialized successfully, call [GOG_Utils_GetOverlayState](#GOG_Utils_GetOverlayState).
+>  For this call to work, the overlay needs to be initialized first. To check whether the overlay is initialized successfully, call [GOG_Utils_GetOverlayState](utils#gog_utils_getoverlaystate).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Utils_DisableOverlayPopups(popupGroup)
-```
+> ```gml
+> GOG_Utils_DisableOverlayPopups(popupGroup)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|popupGroup|string|The name of the notification pop-up group.|
+|popupGroup|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the notification pop-up group.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Utils_DisableOverlayPopups("chat_message")
+GOG_Utils_DisableOverlayPopups("chat_message");
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Utils_GetGogServicesConnectionState">GOG_Utils_GetGogServicesConnectionState
+# GOG_Utils_GetGogServicesConnectionState
 
-  Return current state of the connection to GOG services, see [ServicesConnectionState](#ServicesConnectionState).
+This function returns the current state of the connection to GOG services, see [ServicesConnectionState](utils#servicesconnectionstate).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Utils_GetGogServicesConnectionState()
-```
+> ```gml
+> GOG_Utils_GetGogServicesConnectionState()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real (ServicesConnectionState)
-```
+> [ServicesConnectionState](utils#servicesconnectionstate)
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Utils_GetGogServicesConnectionState()
+GOG_Utils_GetGogServicesConnectionState();
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Utils_GetImageRGBA">GOG_Utils_GetImageRGBA
+# GOG_Utils_GetImageRGBA
 
-  Reads the image of a specified ID, into a buffer.
+This function reads the image of a specified ID into a buffer.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> The size of the output buffer will be 4 * height * width (see function [GOG_Utils_GetImageSize](#GOG_Utils_GetImageSize)).
+>  The size of the output buffer will be 4 * height * width (see function [GOG_Utils_GetImageSize](utils#gog_utils_getimagesize)).
 
-> <span class="warning">WARNING This function creates a new buffer everytime it is called you need to ensure you correctly delete the buffer when you don&#39;t need it anymore using the [buffer_delete](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
+> [!WARNING]
+>
+>  This function creates a new buffer everytime it is called, unless a buffer is already specified. You need to ensure you correctly delete the buffer when you don't need it anymore using the [buffer_delete](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Utils_GetImageRGBA(imageID)
-```
+> ```gml
+> GOG_Utils_GetImageRGBA(imageID, bufferID=undefined, byteOffset=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|imageID|real|The ID of the image.|
+|imageID|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the image.|
+|bufferID|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|OPTIONAL: use an existing buffer instead of allocating a new one|
+|byteOffset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|OPTIONAL: write data to a specific offset in the buffer|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-Id.Buffer
-```
+> [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var buff = GOG_Utils_GetImageRGBA(imageID)
+var _buff = GOG_Utils_GetImageRGBA(imageID);
 
-var size = buffer_get_size(buff)
-var L = sqrt(size/4)
+var _size = buffer_get_size(_buff);
+var _L = sqrt(_size / 4);
 
-surf = surface_create(L,L)
-buffer_set_surface(buff,surf,0)
+surf = surface_create(_L, _L);
+buffer_set_surface(_buff, _surf, 0);
 
-buffer_delete(buff)
-
+buffer_delete(_buff);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Utils_GetImageSize">GOG_Utils_GetImageSize
+# GOG_Utils_GetImageSize
 
-  Reads width and height of the image of a specified ID.
+This function reads the width and height of the image of a specified ID.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Utils_GetImageSize(imageID)
-```
+> ```gml
+> GOG_Utils_GetImageSize(imageID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|imageID|real|The ID of the image.|
+|imageID|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the image.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-struct
-```
-
-|Struct Member|Type|Description|
-|----|----|----|
-|width|real|The width of the image.|
-|height|real|The height of the image.|
+> [Size](utils#size)
 
 <br>
 
 **Example:**
 
 ```gml
-var struct = GOG_Utils_GetImageSize(imageID)
-var width = struct.width
-var height = struct.height
+var _struct = GOG_Utils_GetImageSize(imageID);
+var _width = _struct.width;
+var _height = _struct.height;
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Utils_GetOverlayState">GOG_Utils_GetOverlayState
+# GOG_Utils_GetOverlayState
 
-  Return current state of the overlay.
+This function returns the current state of the overlay.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Utils_GetOverlayState()
-```
+> ```gml
+> GOG_Utils_GetOverlayState()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real (OverlayState)
-```
+> [OverlayState](utils#overlaystate)
 
 <br>
 
@@ -254,35 +264,37 @@ if(GOG_Utils_GetOverlayState() == GOG_OVERLAY_STATE_INITIALIZED)
    //Overlay initialized, do something
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Utils_IsOverlayVisible">GOG_Utils_IsOverlayVisible
+# GOG_Utils_IsOverlayVisible
 
-  Return current visibility of the overlay.
+This function returns the current visibility of the overlay.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Utils_IsOverlayVisible()
-```
+> ```gml
+> GOG_Utils_IsOverlayVisible()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -294,64 +306,70 @@ if(GOG_Utils_IsOverlayVisible())
    //Overlay visible, do something
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name=" GOG_Utils_ShowOverlayWithWebPage"> GOG_Utils_ShowOverlayWithWebPage
+# GOG_Utils_ShowOverlayWithWebPage
 
-  Shows web page in the overlay.
+This function shows a web page in the overlay.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Utils_ShowOverlayWithWebPage(url)
-```
+> ```gml
+> GOG_Utils_ShowOverlayWithWebPage(url)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|url|string|The URL address of a specified web page with the limit of 2047 bytes.|
+|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URL address of a specified web page with the limit of 2047 bytes.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Utils_ShowOverlayWithWebPage("https://gamemaker.io")
+GOG_Utils_ShowOverlayWithWebPage("https://gamemaker.io");
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="OverlayState">OverlayState
+# OverlayState
 
-  These constants represent the currect overlay state, and are used with the following function calls:
+These constants represent the currect overlay state.
 
-* [GOG_Utils_GetOverlayState](#GOG_Utils_GetOverlayState)
+These constants are referenced by the following functions:
 
-|Overlay State Constant|Description|
+* [GOG_Utils_GetOverlayState](utils#gog_utils_getoverlaystate)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`GOG_OVERLAY_STATE_UNDEFINED`|Overlay state is undefined.|
 |`GOG_OVERLAY_STATE_NOT_SUPPORTED`|Overlay is not supported.|
@@ -359,28 +377,48 @@ GOG_Utils_ShowOverlayWithWebPage("https://gamemaker.io")
 |`GOG_OVERLAY_STATE_FAILED_TO_INITIALIZE`|Galaxy Client failed to initialize the overlay or inject it into the game.|
 |`GOG_OVERLAY_STATE_INITIALIZED`|Overlay has been successfully injected into the game.|
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="ServicesConnectionState">ServicesConnectionState
+# ServicesConnectionState
 
-  These constants represent the current state of the services connection, are used with the following function calls:
+These constants represent the current state of the services connection.
 
-* [GOG_Utils_GetGogServicesConnectionState](#GOG_Utils_GetGogServicesConnectionState)
+These constants are referenced by the following functions:
 
-|Avatar Type Constant|Description|
+* [GOG_Utils_GetGogServicesConnectionState](utils#gog_utils_getgogservicesconnectionstate)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`GOG_SERVICES_CONNECTION_STATE_UNDEFINED`|Connection state is undefined.|
 |`GOG_SERVICES_CONNECTION_STATE_CONNECTED`|Connection to the GOG services has been established.|
 |`GOG_SERVICES_CONNECTION_STATE_DISCONNECTED`|Connection to the GOG services has been lost.|
 |`GOG_SERVICES_CONNECTION_STATE_AUTH_LOST`|Connection to the GOG services has been lost due to lose of peer authentication.|
 
-
-<br><br>
+<br>
 
 ---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Size
+
+This struct contains an image's size
+
+This struct is referenced by the following functions:
+
+* [GOG_Utils_GetImageSize](utils#gog_utils_getimagesize)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|width|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The width of the image.|
+|height|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The height of the image.|
+
+<br>

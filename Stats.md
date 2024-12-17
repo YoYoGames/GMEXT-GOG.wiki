@@ -1,796 +1,767 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Stats">Stats
-
-  This is a module for managing statistics, achievements and leaderboards.
+# **Stats**
 
 ## Functions
 
-  The following functions are provided to interact with this module:
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [GOG_Stats_ClearAchievement](#GOG_Stats_ClearAchievement)
-* [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)
-* [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard)
-* [GOG_Stats_GetAchievement](#GOG_Stats_GetAchievement)
-* [GOG_Stats_GetAchievementDescription](#GOG_Stats_GetAchievementDescription)
-* [GOG_Stats_GetAchievementDisplayName](#GOG_Stats_GetAchievementDisplayName)
-* [GOG_Stats_GetLeaderboardDisplayName](#GOG_Stats_GetLeaderboardDisplayName)
-* [GOG_Stats_GetLeaderboardDisplayType](#GOG_Stats_GetLeaderboardDisplayType)
-* [GOG_Stats_GetLeaderboardEntryCount](#GOG_Stats_GetLeaderboardEntryCount)
-* [GOG_Stats_GetLeaderboardSortMethod](#GOG_Stats_GetLeaderboardSortMethod)
-* [GOG_Stats_GetRequestedLeaderboardEntry](#GOG_Stats_GetRequestedLeaderboardEntry)
-* [GOG_Stats_GetStatFloat](#GOG_Stats_GetStatFloat)
-* [GOG_Stats_GetStatInt](#GOG_Stats_GetStatInt)
-* [GOG_Stats_GetUserTimePlayed](#GOG_Stats_GetUserTimePlayed)
-* [GOG_Stats_IsAchievementVisible](#GOG_Stats_IsAchievementVisible)
-* [GOG_Stats_IsAchievementVisibleWhileLocked](#GOG_Stats_IsAchievementVisibleWhileLocked)
-* [GOG_Stats_RequestLeaderboardEntriesAroundUser](#GOG_Stats_RequestLeaderboardEntriesAroundUser)
-* [GOG_Stats_RequestLeaderboardEntriesGlobal](#GOG_Stats_RequestLeaderboardEntriesGlobal)
-* [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards)
-* [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements)
-* [GOG_Stats_RequestUserTimePlayed](#GOG_Stats_RequestUserTimePlayed)
-* [GOG_Stats_ResetStatsAndAchievements](#GOG_Stats_ResetStatsAndAchievements)
-* [GOG_Stats_SetAchievement](#GOG_Stats_SetAchievement)
-* [GOG_Stats_SetLeaderboardScore](#GOG_Stats_SetLeaderboardScore)
-* [GOG_Stats_SetLeaderboardScoreWithDetails](#GOG_Stats_SetLeaderboardScoreWithDetails)
-* [GOG_Stats_SetStatFloat](#GOG_Stats_SetStatFloat)
-* [GOG_Stats_SetStatInt](#GOG_Stats_SetStatInt)
-* [GOG_Stats_StoreStatsAndAchievements](#GOG_Stats_StoreStatsAndAchievements)
-* [GOG_Stats_UpdateAvgRateStat](#GOG_Stats_UpdateAvgRateStat)
+* [GOG_Stats_ClearAchievement](stats#gog_stats_clearachievement)
+* [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard)
+* [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard)
+* [GOG_Stats_GetAchievement](stats#gog_stats_getachievement)
+* [GOG_Stats_GetAchievementDescription](stats#gog_stats_getachievementdescription)
+* [GOG_Stats_GetAchievementDisplayName](stats#gog_stats_getachievementdisplayname)
+* [GOG_Stats_GetLeaderboardDisplayName](stats#gog_stats_getleaderboarddisplayname)
+* [GOG_Stats_GetLeaderboardDisplayType](stats#gog_stats_getleaderboarddisplaytype)
+* [GOG_Stats_GetLeaderboardEntryCount](stats#gog_stats_getleaderboardentrycount)
+* [GOG_Stats_GetLeaderboardSortMethod](stats#gog_stats_getleaderboardsortmethod)
+* [GOG_Stats_GetStatFloat](stats#gog_stats_getstatfloat)
+* [GOG_Stats_GetStatInt](stats#gog_stats_getstatint)
+* [GOG_Stats_GetUserTimePlayed](stats#gog_stats_getusertimeplayed)
+* [GOG_Stats_IsAchievementVisible](stats#gog_stats_isachievementvisible)
+* [GOG_Stats_IsAchievementVisibleWhileLocked](stats#gog_stats_isachievementvisiblewhilelocked)
+* [GOG_Stats_RequestLeaderboardEntriesAroundUser](stats#gog_stats_requestleaderboardentriesarounduser)
+* [GOG_Stats_RequestLeaderboardEntriesGlobal](stats#gog_stats_requestleaderboardentriesglobal)
+* [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards)
+* [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements)
+* [GOG_Stats_RequestUserTimePlayed](stats#gog_stats_requestusertimeplayed)
+* [GOG_Stats_ResetStatsAndAchievements](stats#gog_stats_resetstatsandachievements)
+* [GOG_Stats_SetAchievement](stats#gog_stats_setachievement)
+* [GOG_Stats_SetLeaderboardScore](stats#gog_stats_setleaderboardscore)
+* [GOG_Stats_SetLeaderboardScoreWithDetails](stats#gog_stats_setleaderboardscorewithdetails)
+* [GOG_Stats_SetStatFloat](stats#gog_stats_setstatfloat)
+* [GOG_Stats_SetStatInt](stats#gog_stats_setstatint)
+* [GOG_Stats_StoreStatsAndAchievements](stats#gog_stats_storestatsandachievements)
+* [GOG_Stats_UpdateAvgRateStat](stats#gog_stats_updateavgratestat)
+* [GOG_Stats_GetAchievementsNumber](stats#gog_stats_getachievementsnumber)
+* [GOG_Stats_GetAchievementName](stats#gog_stats_getachievementname)
+
+## Structs
+
+This module offers a collection of structs, which serve as custom data models for organizing and structuring data. Explore the provided structs to better understand the relationships between data elements and simplify your data manipulation tasks.
+
+* [LeaderboardEntry](stats#leaderboardentry)
+* [UnlockedInfo](stats#unlockedinfo)
 
 ## Constants
 
-  This module exposes the following constants:
+This module includes a set of predefined constants that can be utilized for various purposes. Browse through the available constants to find values relevant to your needs and enhance the efficiency of your code.
 
-* [LeaderboardDisplayType](#LeaderboardDisplayType)
-* [LeaderboardSortMethod](#LeaderboardSortMethod)
+* [LeaderboardDisplayType](stats#leaderboarddisplaytype)
+* [LeaderboardSortMethod](stats#leaderboardsortmethod)
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_ClearAchievement">GOG_Stats_ClearAchievement
+# GOG_Stats_ClearAchievement
 
-  Clears an achievement.
+This function clears an achievement.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](#GOG_Stats_StoreStatsAndAchievements).
+>  In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](stats#gog_stats_storestatsandachievements).
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_ClearAchievement(name)
-```
+> ```gml
+> GOG_Stats_ClearAchievement(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the achievement.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_ClearAchievement("100kills")
+GOG_Stats_ClearAchievement("100kills");
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_FindLeaderboard">GOG_Stats_FindLeaderboard
+# GOG_Stats_FindLeaderboard
 
-  Performs a request for definition of a specified leaderboard.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for the definition of a specified leaderboard.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_FindLeaderboard(name)
-```
+> ```gml
+> GOG_Stats_FindLeaderboard(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_FindLeaderboard"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|name|string|Name of the leaderboard|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_FindLeaderboard"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the leaderboard|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_FindLeaderboard("BestScoresLeaderboard")
+GOG_Stats_FindLeaderboard("BestScoresLeaderboard");
 ```
-  The code sample above starts a task for finding a leaderboard which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task for finding a leaderboard which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Stats_FindLeaderboard")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    var name = async_load[?"name"]
-    show_debug_message(" FindLeaderboard SUCCESS")
+    var _name = async_load[?"name"];
+    show_debug_message(" FindLeaderboard SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_FindOrCreateLeaderboard">GOG_Stats_FindOrCreateLeaderboard
+# GOG_Stats_FindOrCreateLeaderboard
 
-  Performs a request for definition of a specified leaderboard, creating it if there is no such leaderboard yet.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for definition of a specified leaderboard, creating it if there's no such leaderboard yet.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_FindOrCreateLeaderboard(name,displayName,sortMethod,displayType)
-```
+> ```gml
+> GOG_Stats_FindOrCreateLeaderboard(name, displayName, sortMethod, displayType)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
-|displayName|string|The display name of the leaderboard.|
-|sortMethod|[LeaderboardSortMethod](#LeaderboardSortMethod)|The sort method of the leaderboard.|
-|displayType|[LeaderboardDisplayType](#LeaderboardDisplayType)|The display method of the leaderboard.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+|displayName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The display name of the leaderboard.|
+|sortMethod|[LeaderboardSortMethod](stats#leaderboardsortmethod)|The sort method of the leaderboard.|
+|displayType|[LeaderboardDisplayType](stats#leaderboarddisplaytype)|The display method of the leaderboard.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_FindOrCreateLeaderboard"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|name|string|Name of the leaderboard|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_FindOrCreateLeaderboard"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the leaderboard|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_FindOrCreateLeaderboard("BestScoresLeaderboard")
+GOG_Stats_FindOrCreateLeaderboard("BestScoresLeaderboard");
 ```
-  The code sample above starts a task for finding or creating a leaderboard which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task for finding or creating a leaderboard which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Stats_FindOrCreateLeaderboard")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    var name = async_load[?"name"]
-    show_debug_message(" FindOrCreateLeaderboard SUCCESS")
+    var _name = async_load[?"name"];
+    show_debug_message(" FindOrCreateLeaderboard SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetAchievement">GOG_Stats_GetAchievement
+# GOG_Stats_GetAchievement
 
-  Reads the state of an achievement of a specified user.
+Reads the state of an achievement of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetAchievement(name)
-```
+> ```gml
+> GOG_Stats_GetAchievement(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the achievement.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-struct
-```
-
-|Struct Member|Type|Description|
-|----|----|----|
-|unlocked|bool|Indicates if the achievement has been unlocked.|
-|unlockedTime|real|The time at which the achievement was unlocked.|
+> [UnlockedInfo](stats#unlockedinfo)
 
 <br>
 
 **Example:**
 
 ```gml
-var struct = GOG_Stats_GetAchievement("100kills")
-var unlocked = struct.unlocked
-if(unlocked)
+var _struct = GOG_Stats_GetAchievement("100kills");
+var _unlocked = _struct.unlocked;
+if(_unlocked)
 {
-    unlockTime = struct.unlockTime
+    unlockTime = _struct.unlockTime;
     //Achievement unlocked, do something....
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetAchievementDescription">GOG_Stats_GetAchievementDescription
+# GOG_Stats_GetAchievementDescription
 
-  Returns description of a specified achievement.
+This function returns the description of a specified achievement.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetAchievementDescription(name)
-```
+> ```gml
+> GOG_Stats_GetAchievementDescription(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var description = GOG_Stats_GetAchievementDescription("100kills")
+var _description = GOG_Stats_GetAchievementDescription("100kills");
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetAchievementDisplayName">GOG_Stats_GetAchievementDisplayName
+# GOG_Stats_GetAchievementDisplayName
 
-  Returns display name of a specified achievement.
+This function returns the display name of a specified achievement.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetAchievementDisplayName(name)
-```
+> ```gml
+> GOG_Stats_GetAchievementDisplayName(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var displayName = GOG_Stats_GetAchievementDisplayName("100kills")
+var _displayName = GOG_Stats_GetAchievementDisplayName("100kills");
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetLeaderboardDisplayName">GOG_Stats_GetLeaderboardDisplayName
+# GOG_Stats_GetLeaderboardDisplayName
 
-  Returns display name of a specified leaderboard.
+This function returns the display name of a specified leaderboard.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve definition of this particular leaderboard first by calling either  [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards).
+>  REQUIREMENT You need to retrievethe  definition of this particular leaderboard first by calling either  [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetLeaderboardDisplayName(name)
-```
+> ```gml
+> GOG_Stats_GetLeaderboardDisplayName(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var displayName = GOG_Stats_GetLeaderboardDisplayName("100kills")
+var _displayName = GOG_Stats_GetLeaderboardDisplayName("100kills");
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetLeaderboardDisplayType">GOG_Stats_GetLeaderboardDisplayType
+# GOG_Stats_GetLeaderboardDisplayType
 
-  Returns display type of a specified leaderboard.
+This function returns the display type of a specified leaderboard.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve definition of this particular leaderboard first by calling either  [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards).
+>  REQUIREMENT Retrieve the definition of this particular leaderboard first by calling either  [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetLeaderboardDisplayType(name)
-```
+> ```gml
+> GOG_Stats_GetLeaderboardDisplayType(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real (LeaderboardDisplayType)
-```
+> [LeaderboardDisplayType](stats#leaderboarddisplaytype)
 
 <br>
 
 **Example:**
 
 ```gml
-var displayType = GOG_Stats_GetLeaderboardDisplayType(name)
+var _displayType = GOG_Stats_GetLeaderboardDisplayType(name);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetLeaderboardEntryCount">GOG_Stats_GetLeaderboardEntryCount
+# GOG_Stats_GetLeaderboardEntryCount
 
-  Returns the leaderboard entry count for requested leaderboard.
+This function returns the leaderboard entry count for the requested leaderboard.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> In order to retrieve leaderboard entry count, first you need to call [GOG_Stats_RequestLeaderboardEntriesGlobal](#GOG_Stats_RequestLeaderboardEntriesGlobal).
+>  REQUIREMENT In order to retrieve the leaderboard entry count, first you need to call [GOG_Stats_RequestLeaderboardEntriesGlobal](stats#gog_stats_requestleaderboardentriesglobal).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetLeaderboardEntryCount(name)
-```
+> ```gml
+> GOG_Stats_GetLeaderboardEntryCount(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var count = GOG_Stats_GetLeaderboardEntryCount(name)
+var _count = GOG_Stats_GetLeaderboardEntryCount(name);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetLeaderboardSortMethod">GOG_Stats_GetLeaderboardSortMethod
+# GOG_Stats_GetLeaderboardSortMethod
 
-  Returns sort method of a specified leaderboard.
+This function returns the sort method of a specified leaderboard.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve definition of this particular leaderboard first by calling either  [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards).
+>  REQUIREMENT Retrieve definition of this particular leaderboard first by calling either  [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetLeaderboardSortMethod(name)
-```
+> ```gml
+> GOG_Stats_GetLeaderboardSortMethod(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real (LeaderboardSortMethod)
-```
+> [LeaderboardSortMethod](stats#leaderboardsortmethod)
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_GetLeaderboardSortMethod(name)
+GOG_Stats_GetLeaderboardSortMethod(name);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetRequestedLeaderboardEntry">GOG_Stats_GetRequestedLeaderboardEntry
+# GOG_Stats_GetStatFloat
 
-  Returns data from the currently processed request for leaderboard entries.
+This function reads a floating point value of a statistic of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> In order to retrieve leaderboards and get their count, first you need to call [GOG_Stats_RequestLeaderboardEntriesGlobal](#GOG_Stats_RequestLeaderboardEntriesGlobal)..
+>  REQUIREMENT Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetRequestedLeaderboardEntry(index)
-```
+> ```gml
+> GOG_Stats_GetStatFloat(name, userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|index|real|Index as an integer in the range of [0, number of entries fetched).|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the statistic.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user. It can be omitted when requesting for own data.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-struct
-```
-
-|Struct Member|Type|Description|
-|----|----|----|
-|rank|bool|User's rank in the leaderboard.|
-|score|real|User's score in the leaderboard.|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var struct = GOG_Stats_GetRequestedLeaderboardEntry(index)
-var rank = struct.rank
-var score = struct.score
-var userID = struct.userID
+var _value = GOG_Stats_GetStatFloat(nameStat, GOG_User_GetGalaxyID());
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetStatFloat">GOG_Stats_GetStatFloat
+# GOG_Stats_GetStatInt
 
-  Reads floating point value of a statistic of a specified user.
+This function reads an integer value of a statistic of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetStatFloat(name, userID)
-```
+> ```gml
+> GOG_Stats_GetStatInt(name, userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the statistic.|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user. It can be omitted when requesting for own data.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the statistic.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user. It can be omitted when requesting for own data.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var value = GOG_Stats_GetStatFloat(nameStat,GOG_User_GetGalaxyID())
+var _value = GOG_Stats_GetStatInt(name, GOG_User_GetGalaxyID());
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetStatInt">GOG_Stats_GetStatInt
+# GOG_Stats_GetUserTimePlayed
 
-  Reads integer value of a statistic of a specified user.
+This function reads the number of seconds played by a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the statistics first by calling [GOG_Stats_RequestUserTimePlayed](stats#gog_stats_requestusertimeplayed).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetStatInt(name, userID)
-```
+> ```gml
+> GOG_Stats_GetUserTimePlayed(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the statistic.|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user. It can be omitted when requesting for own data.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user. It can be omitted when requesting for own data.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var value = GOG_Stats_GetStatInt(name,GOG_User_GetGalaxyID())
+GOG_Stats_GetUserTimePlayed(GOG_User_GetGalaxyID());
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_GetUserTimePlayed">GOG_Stats_GetUserTimePlayed
+# GOG_Stats_IsAchievementVisible
 
-  Reads the number of seconds played by a specified user.
+This function returns the visibility status of a specified achievement.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the statistics first by calling [GOG_Stats_RequestUserTimePlayed](#GOG_Stats_RequestUserTimePlayed).
+>  REQUIREMENT Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_GetUserTimePlayed(userID)
-```
+> ```gml
+> GOG_Stats_IsAchievementVisible(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user. It can be omitted when requesting for own data.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
-
-<br>
-
-**Example:**
-
-```gml
-GOG_Stats_GetUserTimePlayed(GOG_User_GetGalaxyID())
-```
-  The code above provides a simple usage example.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GOG_Stats_IsAchievementVisible">GOG_Stats_IsAchievementVisible
-
-  Returns visibility status of a specified achievement.
-
-> **:warning: REQUIREMENT**
->
-> Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
-
-<br>
-
-**Syntax:**
-
-```gml
-GOG_Stats_IsAchievementVisible(name)
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|name|string|The name of the achievement.|
-
-<br>
-
-**Returns:**
-
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -802,43 +773,45 @@ if(GOG_Stats_IsAchievementVisible(name))
     //Achievement is visible, do something...
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_IsAchievementVisibleWhileLocked">GOG_Stats_IsAchievementVisibleWhileLocked
+# GOG_Stats_IsAchievementVisibleWhileLocked
 
-  Returns visibility status of a specified achievement before unlocking.
+This function returns the visibility status of a specified achievement before unlocking.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_IsAchievementVisibleWhileLocked(name)
-```
+> ```gml
+> GOG_Stats_IsAchievementVisibleWhileLocked(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the achievement.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -850,920 +823,1082 @@ if(GOG_Stats_IsAchievementVisibleWhileLocked(appId))
     //Achievement visible while locked
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_RequestLeaderboardEntriesAroundUser">GOG_Stats_RequestLeaderboardEntriesAroundUser
+# GOG_Stats_RequestLeaderboardEntriesAroundUser
 
-  Performs a request for entries of a specified leaderboard for and near the specified user.
-  The specified numbers of entries before and after the specified user are treated as hints. If the requested range would go beyond the set of all leaderboard entries, it is shifted so that it fits in the set of all leaderboard entries and preserves its size if possible.
+This function performs a request for entries of a specified leaderboard for and near the specified user.
+The specified numbers of entries before and after the specified user are treated as hints. If the requested range would go beyond the set of all leaderboard entries, it is shifted so that it fits in the set of all leaderboard entries and preserves its size if possible.
 
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
 > **:warning: REQUIREMENT**
 >
-> Retrieve definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards).
+> Retrieve the definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_RequestLeaderboardEntriesAroundUser(name, countBefore, countAfter)
-```
+> ```gml
+> GOG_Stats_RequestLeaderboardEntriesAroundUser(name, countBefore, countAfter)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|Name of the leaderboard|
-|countBefore|real|The number of entries placed before the user's entry to retrieve (hint).|
-|countAfter|real|The number of entries placed after the user's entry to retrieve (hint).|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+|countBefore|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of entries placed before the user's entry to retrieve (hint).|
+|countAfter|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of entries placed after the user's entry to retrieve (hint).|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_RequestLeaderboardEntriesAroundUser"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_RequestLeaderboardEntriesAroundUser"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard being queried; only if request succeeded :eight_pointed_black_star: OPTIONAL|
+|entryCount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of retrieved entries; only if request succeeded :eight_pointed_black_star: OPTIONAL|
+|entries|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [LeaderboardEntry](stats#leaderboardentry)|An array of LeaderboardEntry data for for each queried entry; only if request succeeded :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_RequestLeaderboardEntriesAroundUser("NearScores",1,10)
+GOG_Stats_RequestLeaderboardEntriesAroundUser("NearScores", 1, 10);
 ```
-  The code sample above starts a task that requests leadboard entries around user which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task that requests leaderboard entries around user which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Stats_RequestLeaderboardEntriesAroundUser")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("DeleteRichPresence SUCCESS")
+    show_debug_message("DeleteRichPresence SUCCESS");
 }
 
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_RequestLeaderboardEntriesGlobal">GOG_Stats_RequestLeaderboardEntriesGlobal
+# GOG_Stats_RequestLeaderboardEntriesGlobal
 
-  Performs a request for entries of a specified leaderboard in a global scope, i.e. without any specific users in the scope of interest.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for entries of a specified leaderboard in a global scope, i.e. without any specific users in the scope of interest.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards).
+>  REQUIREMENT Retrieve definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_RequestLeaderboardEntriesGlobal(name, rangeStart, rangeEnd)
-```
+> ```gml
+> GOG_Stats_RequestLeaderboardEntriesGlobal(name, rangeStart, rangeEnd)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|Name of the leaderboard|
-|rangeStart|real|The index position of the entry to start with.|
-|rangeEnd|real|The index position of the entry to finish with.|
+|name|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The name of the leaderboard.|
+|rangeStart|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index position of the entry to start with.|
+|rangeEnd|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The index position of the entry to finish with.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_RequestLeaderboardEntriesGlobal"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_RequestLeaderboardEntriesGlobal"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard being queried; only if request succeeded :eight_pointed_black_star: OPTIONAL|
+|entryCount|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The number of retrieved entries; only if request succeeded :eight_pointed_black_star: OPTIONAL|
+|entries|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [LeaderboardEntry](stats#leaderboardentry)|An array of LeaderboardEntry data for each queried entry; only if request succeeded :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_RequestLeaderboardEntriesGlobal("BestScores",1,10)
+GOG_Stats_RequestLeaderboardEntriesGlobal("BestScores", 1, 10);
 ```
-  The code sample above starts a task that requests global leadboard entries which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task that requests global leadboard entries which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Stats_RequestLeaderboardEntriesGlobal")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("DeleteRichPresence SUCCESS")
+    show_debug_message("DeleteRichPresence SUCCESS");
 }
 
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_RequestLeaderboards">GOG_Stats_RequestLeaderboards
+# GOG_Stats_RequestLeaderboards
 
-  Performs a request for definitions of leaderboards.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+Performs a request for definitions of leaderboards.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_RequestLeaderboards()
-```
+> ```gml
+> GOG_Stats_RequestLeaderboards()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_RequestLeaderboards"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_RequestLeaderboards"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_RequestLeaderboards()
+GOG_Stats_RequestLeaderboards();
 ```
-  The code sample above starts a task that requests all leadboard definitions which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task that requests all leadboard definitions which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Stats_RequestLeaderboards")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("RequestLeaderboards SUCCESS")
+    show_debug_message("RequestLeaderboards SUCCESS");
 }
 
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_RequestUserStatsAndAchievements">GOG_Stats_RequestUserStatsAndAchievements
+# GOG_Stats_RequestUserStatsAndAchievements
 
-  Performs a request for statistics and achievements of a specified user.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+Performs a request for statistics and achievements of a specified user.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_RequestUserStatsAndAchievements(userID)
-```
+> ```gml
+> GOG_Stats_RequestUserStatsAndAchievements(userID=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user. It can be omitted when requesting for own data.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user. It can be omitted when requesting for own data.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_RequestUserStatsAndAchievements"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_RequestUserStatsAndAchievements"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_RequestUserStatsAndAchievements(GOG_User_GetGalaxyID())
+GOG_Stats_RequestUserStatsAndAchievements(GOG_User_GetGalaxyID());
 ```
-  The code sample above starts a task that requests data for stats and achievements which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task that requests data for stats and achievements which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "GOG_Stats_RequestUserStatsAndAchievements ")
+if (async_load[? "type"] == "GOG_Stats_RequestUserStatsAndAchievements")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"));
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("RequestUserStatsAndAchievements SUCCESS")
+    show_debug_message("RequestUserStatsAndAchievements SUCCESS");
 }
 
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_RequestUserTimePlayed">GOG_Stats_RequestUserTimePlayed
+# GOG_Stats_RequestUserTimePlayed
 
-  Performs a request for user time played.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for user time played.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_RequestUserTimePlayed(userID)
-```
+> ```gml
+> GOG_Stats_RequestUserTimePlayed(userID=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user. It can be omitted when requesting for own data.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user. It can be omitted when requesting for own data.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_RequestUserTimePlayed"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_RequestUserTimePlayed"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_RequestUserTimePlayed (GOG_User_GetGalaxyID())
+GOG_Stats_RequestUserTimePlayed (GOG_User_GetGalaxyID());
 ```
-  The code sample above starts a task that requests user&#39;s play time and which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task that requests the user's play time and which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "GOG_Stats_RequestUserTimePlayed ")
+if (async_load[? "type"] == "GOG_Stats_RequestUserTimePlayed")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    var userID = async_load[?"userID"]
-    show_debug_message(" RequestUserTimePlayed SUCCESS")
+    var _userID = async_load[?"userID"];
+    show_debug_message("RequestUserTimePlayed SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_ResetStatsAndAchievements">GOG_Stats_ResetStatsAndAchievements
+# GOG_Stats_ResetStatsAndAchievements
 
-  Resets all statistics and achievements.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function resets all statistics and achievements.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> This is the same as setting statistics and achievements to their initial values and calling [GOG_Stats_StoreStatsAndAchievements](#GOG_Stats_StoreStatsAndAchievements).
+>  This is the same as setting statistics and achievements to their initial values and calling [GOG_Stats_StoreStatsAndAchievements](stats#gog_stats_storestatsandachievements).
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_ResetStatsAndAchievements()
-```
+> ```gml
+> GOG_Stats_ResetStatsAndAchievements()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_ResetStatsAndAchievements "`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_ResetStatsAndAchievements "`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_ResetStatsAndAchievements()
+GOG_Stats_ResetStatsAndAchievements();
 ```
-  The code sample above starts a task for resetting stats and achievements and which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task for resetting stats and achievements and which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "GOG_Stats_ResetStatsAndAchievements ")
+if (async_load[? "type"] == "GOG_Stats_ResetStatsAndAchievements")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    show_debug_message("ResetStatsAndAchievements     SUCCESS")
+    show_debug_message("ResetStatsAndAchievements SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_SetAchievement">GOG_Stats_SetAchievement
+# GOG_Stats_SetAchievement
 
-  Unlocks an achievement.
+This function unlocks an achievement.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](#GOG_Stats_StoreStatsAndAchievements).
+>  In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](stats#gog_stats_storestatsandachievements).
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the achievements first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_SetAchievement(name)
-```
+> ```gml
+> GOG_Stats_SetAchievement(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the achievement.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_SetAchievement("100kills")
+GOG_Stats_SetAchievement("100kills");
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_SetLeaderboardScore">GOG_Stats_SetLeaderboardScore
+# GOG_Stats_SetLeaderboardScore
 
-  Updates entry for own user in a specified leaderboard.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
-  <dl>
-    <dd>
+This function updates the entry for own user in a specified leaderboard.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards).
+>  REQUIREMENT Retrieve definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard) or [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards).
 
-    </dd>
-    <dd>
-
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> For this call to work while the user is logged off, the definition of the leaderboard must have been retrieved at least once while the user was logged on.
+>  For this call to work while the user is logged off, the definition of the leaderboard must have been retrieved at least once while the user was logged on.
 
-    </dd>
-  </dl>
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_SetLeaderboardScore(name, score, forceUpdate)
-```
+> ```gml
+> GOG_Stats_SetLeaderboardScore(name, score, forceUpdate=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
-|score|real|The score to set.|
-|forceUpdate|bool|If the update should be performed in case the score is worse than the previous score.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score to set.|
+|forceUpdate|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If the update should be performed in case the score is worse than the previous score.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_SetLeaderboardScore "`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|name|string|Name of the Leaderboard|
-|score|real|Score submited|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_SetLeaderboardScore "`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the Leaderboard|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score submitted|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_SetLeaderboardScore ("BestScores",992,false)
+GOG_Stats_SetLeaderboardScore ("BestScores", 992, false);
 ```
-  The code sample above starts a task for updating the score of a given leaderboard, which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task for updating the score of a given leaderboard, of which the results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "GOG_Stats_SetLeaderboardScore ")
+if (async_load[? "type"] == "GOG_Stats_SetLeaderboardScore")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    show_debug_message("SetLeaderboardScore           SUCCESS")
+    show_debug_message("SetLeaderboardScore SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_SetLeaderboardScoreWithDetails">GOG_Stats_SetLeaderboardScoreWithDetails
+# GOG_Stats_SetLeaderboardScoreWithDetails
 
-  Updates entry with details for own user in a specified leaderboard.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
-  <dl>
-    <dd>
+This function updates an entry with details for the current user in a specified leaderboard.
 
-> **:warning: REQUIREMENT**
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+> [!WARNING]
 >
-> Retrieve definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](#GOG_Stats_FindLeaderboard)  or [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](#GOG_Stats_RequestLeaderboards).
+>  REQUIREMENT You have to retrieve the definition of this particular leaderboard first by calling either [GOG_Stats_FindLeaderboard](stats#gog_stats_findleaderboard) or [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard), or definitions of all existing leaderboards by calling [GOG_Stats_RequestLeaderboards](stats#gog_stats_requestleaderboards).
 
-    </dd>
-    <dd>
-
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> For this call to work while the user is logged off, the definition of the leaderboard must have been retrieved at least once while the user was logged on.
+>  For this call to work while the user is logged off, the definition of the leaderboard must have been retrieved at least once while the user was logged on.
 
-    </dd>
-  </dl>
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_SetLeaderboardScore(name, score, forceUpdate, details)
-```
+> ```gml
+> GOG_Stats_SetLeaderboardScoreWithDetails(name, score, forceUpdate, details)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the leaderboard.|
-|score|real|The score to set.|
-|forceUpdate|bool|If the update should be performed in case the score is worse than the previous score.|
-|details|id.buffer|An extra game-defined information regarding how the user got that score with the limit of 3071 bytes.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the leaderboard.|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score to set.|
+|forceUpdate|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|If the update should be performed in case the score is worse than the previous score.|
+|details|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|An extra game-defined information regarding how the user got that score with the limit of 3071 bytes.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_SetLeaderboardScore "`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|name|string|Name of the Leaderboard|
-|score|real|Score submited|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_SetLeaderboardScore"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the Leaderboard|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score submitted|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_SetLeaderboardScore ("BestScores",992,false)
+GOG_Stats_SetLeaderboardScore("BestScores", 992, false);
 ```
-  The code sample above starts a task for updating the score (with extra details) of a given leaderboard, which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task for updating the score (with extra details) of a given leaderboard, of which the results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "GOG_Stats_SetLeaderboardScore ")
+if (async_load[? "type"] == "GOG_Stats_SetLeaderboardScore")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    show_debug_message("SetLeaderboardScore           SUCCESS")
+    show_debug_message("SetLeaderboardScore SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_SetStatFloat">GOG_Stats_SetStatFloat
+# GOG_Stats_SetStatFloat
 
-  Updates a statistic with a floating point value.
+This function updates a statistic with a floating point value.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](#GOG_Stats_StoreStatsAndAchievements).
+>  In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](stats#gog_stats_storestatsandachievements).
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
-
-  <dl>
-  </dl>
+>  REQUIREMENT Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_SetStatFloat(name, value)
-```
+> ```gml
+> GOG_Stats_SetStatFloat(name, value)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the statistic.|
-|value|real|The value of the statistic to set.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the statistic.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value of the statistic to set.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_SetStatFloat("speed", 12.2)
+GOG_Stats_SetStatFloat("speed", 12.2);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_SetStatInt">GOG_Stats_SetStatInt
+# GOG_Stats_SetStatInt
 
-  Updates a statistic with an integer value.
+This function updates a statistic with an integer value.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](#GOG_Stats_StoreStatsAndAchievements).
+>  In order to make this and other changes persistent, call [GOG_Stats_StoreStatsAndAchievements](stats#gog_stats_storestatsandachievements).
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_SetStatInt(name, value)
-```
+> ```gml
+> GOG_Stats_SetStatInt(name, value)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the statistic.|
-|value|real|The value of the statistic to set.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the statistic.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value of the statistic to set.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_SetStatInt("attack", 100)
+GOG_Stats_SetStatInt("attack", 100);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_StoreStatsAndAchievements">GOG_Stats_StoreStatsAndAchievements
+# GOG_Stats_StoreStatsAndAchievements
 
-  Persists all changes in statistics and achievements.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function persists all changes in statistics and achievements.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_StoreStatsAndAchievements()
-```
+> ```gml
+> GOG_Stats_StoreStatsAndAchievements()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Stats_StoreStatsAndAchievements    "`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Stats_StoreStatsAndAchievements"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_StoreStatsAndAchievements()
+GOG_Stats_StoreStatsAndAchievements();
 ```
-  The code sample above starts a task to store stats and achievements data and which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task to store stats and achievements data. The results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "GOG_Stats_StoreStatsAndAchievements  ")
+if (async_load[? "type"] == "GOG_Stats_StoreStatsAndAchievements")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    var userID = async_load[?"userID"]
-    show_debug_message(" StoreStatsAndAchievements     SUCCESS")
+    var _userID = async_load[?"userID"];
+    show_debug_message("StoreStatsAndAchievements SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Stats_UpdateAvgRateStat">GOG_Stats_UpdateAvgRateStat
+# GOG_Stats_UpdateAvgRateStat
 
-  Updates an average-rate statistic with a delta.
+This function updates an average-rate statistic with a delta.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](#GOG_Stats_RequestUserStatsAndAchievements).
+>  REQUIREMENT You have to retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Stats_UpdateAvgRateStat(name, countThisSession, sessionLenght)
-```
+> ```gml
+> GOG_Stats_UpdateAvgRateStat(name, countThisSession, sessionLenght)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The code name of the statistic.|
-|countThisSession|real|The delta of the count.|
-|sessionLenght|real|The delta of the session.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The code name of the statistic.|
+|countThisSession|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The delta of the count.|
+|sessionLenght|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The delta of the session.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Stats_UpdateAvgRateStat("coins", 100, 1000)
+GOG_Stats_UpdateAvgRateStat("coins", 100, 1000);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="LeaderboardDisplayType">LeaderboardDisplayType
+# GOG_Stats_GetAchievementsNumber
 
-  These constants represent the display type of the leaderboard data, and are used with the following function calls:
+This function returns the total amount of achievements registered in the GOG DevPortal.
 
-* [GOG_Stats_GetLeaderboardDisplayType](#GOG_Stats_GetLeaderboardDisplayType)
-* [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard)
+> [!WARNING]
+>
+>  REQUIREMENT You have to retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
 
-|Avatar Type Constant|Description|
+<br>
+
+**Syntax:**
+
+> ```gml
+> GOG_Stats_GetAchievementsNumber()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var count = GOG_Stats_GetAchievementsNumber();
+```
+The code above provides a simple usage example.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# GOG_Stats_GetAchievementName
+
+This function returns the name of an achievement from an index, where index is a value from 0 to [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements) exclusive.
+
+> [!WARNING]
+>
+>  REQUIREMENT You have to retrieve the statistics first by calling [GOG_Stats_RequestUserStatsAndAchievements](stats#gog_stats_requestuserstatsandachievements).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> GOG_Stats_GetAchievementName(index)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index of the achievement|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+// print all registered achievements for debugging
+var count = GOG_Stats_GetAchievementsNumber();
+for (var index = 0; index < count; ++index) {
+    // use this name with other Stats functions as needed
+    var name = GOG_Stats_GetAchievementName(index);
+    show_debug_message(name);
+}
+```
+The code above provides a simple usage example.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# LeaderboardDisplayType
+
+These constants represent the display type of the leaderboard data.
+
+These constants are referenced by the following functions:
+
+* [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard)
+* [GOG_Stats_GetLeaderboardDisplayType](stats#gog_stats_getleaderboarddisplaytype)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`GOG_LEADERBOARD_DISPLAY_TYPE_NONE`|No display type specified.|
 |`GOG_LEADERBOARD_DISPLAY_TYPE_NUMBER`|Simple numerical score.|
 |`GOG_LEADERBOARD_DISPLAY_TYPE_TIME_SECONDS`|The score represents time, in seconds.|
 |`GOG_LEADERBOARD_DISPLAY_TYPE_TIME_MILLISECONDS`|The score represents time, in milliseconds.|
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="LeaderboardSortMethod">LeaderboardSortMethod
+# LeaderboardSortMethod
 
-  These constants represent the method used to sort scores within a leaderboard, and are used with the following function calls:
+These constants represent the method used to sort scores within a leaderboard.
 
-* [GOG_Stats_GetLeaderboardSortMethod](#GOG_Stats_GetLeaderboardSortMethod)
-* [GOG_Stats_FindOrCreateLeaderboard](#GOG_Stats_FindOrCreateLeaderboard)
+These constants are referenced by the following functions:
 
-|Avatar Type Constant|Description|
+* [GOG_Stats_FindOrCreateLeaderboard](stats#gog_stats_findorcreateleaderboard)
+* [GOG_Stats_GetLeaderboardSortMethod](stats#gog_stats_getleaderboardsortmethod)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`GOG_LEADERBOARD_SORT_METHOD_NONE`|No sorting method specified.|
 |`GOG_LEADERBOARD_SORT_METHOD_ASCENDING`|Top score is lowest number.|
 |`GOG_LEADERBOARD_SORT_METHOD_DESCENDING`|Top score is highest number.|
 
-
-<br><br>
+<br>
 
 ---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# LeaderboardEntry
+
+A leaderboard entry struct's members.
+
+> [!NOTE]
+>
+>  The data member of this struct will be base64 encoded and so you will need to use the function [buffer_base64_decode](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_base64_decode.htm) on the data before reading from the buffer.
+
+This struct is referenced by the following functions:
+
+* [GOG_Stats_RequestLeaderboardEntriesAroundUser](stats#gog_stats_requestleaderboardentriesarounduser)
+* [GOG_Stats_RequestLeaderboardEntriesGlobal](stats#gog_stats_requestleaderboardentriesglobal)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|rank|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The rank of the entry on the specified leaderboard|
+|data|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The base64 encoded string with the data provided when uploading scores|
+|score|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The score attributed to this entry|
+|userID|[GalaxyID](user#galaxyid)|The unique user id of the player for this entry|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# UnlockedInfo
+
+This structure represents unlocked info about an achievement.
+
+This struct is referenced by the following functions:
+
+* [GOG_Stats_GetAchievement](stats#gog_stats_getachievement)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|unlocked|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates if the achievement has been unlocked.|
+|unlockedTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time at which the achievement was unlocked.|
+
+<br>

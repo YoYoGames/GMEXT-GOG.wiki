@@ -1,95 +1,92 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Telemetry">Telemetry
+# **Telemetry**
 
-  This is a module for handling telemetry.
+This is a module for handling telemetry.
 
 ## Functions
 
-  The following functions are provided to interact with this module:
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [GOG_Telemetry_AddArrayParam](#GOG_Telemetry_AddArrayParam)
-* [GOG_Telemetry_AddBoolParam](#GOG_Telemetry_AddBoolParam)
-* [GOG_Telemetry_AddFloatParam](#GOG_Telemetry_AddFloatParam)
-* [GOG_Telemetry_AddIntParam](#GOG_Telemetry_AddIntParam)
-* [GOG_Telemetry_AddObjectParam](#GOG_Telemetry_AddObjectParam)
-* [GOG_Telemetry_AddStringParam](#GOG_Telemetry_AddStringParam)
-* [GOG_Telemetry_ClearParams](#GOG_Telemetry_ClearParams)
-* [GOG_Telemetry_CloseParam](#GOG_Telemetry_CloseParam)
-* [GOG_Telemetry_GetVisitID](#GOG_Telemetry_GetVisitID)
-* [GOG_Telemetry_ResetVisitID](#GOG_Telemetry_ResetVisitID)
-* [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent)
-* [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent)
-* [GOG_Telemetry_SetSamplingClass](#GOG_Telemetry_SetSamplingClass)
+* [GOG_Telemetry_AddArrayParam](telemetry#gog_telemetry_addarrayparam)
+* [GOG_Telemetry_AddBoolParam](telemetry#gog_telemetry_addboolparam)
+* [GOG_Telemetry_AddFloatParam](telemetry#gog_telemetry_addfloatparam)
+* [GOG_Telemetry_AddIntParam](telemetry#gog_telemetry_addintparam)
+* [GOG_Telemetry_AddObjectParam](telemetry#gog_telemetry_addobjectparam)
+* [GOG_Telemetry_AddStringParam](telemetry#gog_telemetry_addstringparam)
+* [GOG_Telemetry_ClearParams](telemetry#gog_telemetry_clearparams)
+* [GOG_Telemetry_CloseParam](telemetry#gog_telemetry_closeparam)
+* [GOG_Telemetry_GetVisitID](telemetry#gog_telemetry_getvisitid)
+* [GOG_Telemetry_ResetVisitID](telemetry#gog_telemetry_resetvisitid)
+* [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent)
+* [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent)
+* [GOG_Telemetry_SetSamplingClass](telemetry#gog_telemetry_setsamplingclass)
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_AddArrayParam">GOG_Telemetry_AddArrayParam
+# GOG_Telemetry_AddArrayParam
 
-  Adds an array parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent).
+This function adds an array parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_AddArrayParam(name)
-```
+> ```gml
+> GOG_Telemetry_AddArrayParam(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the parameter|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the parameter|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world") 
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name)  
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()  
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_AddBoolParam">GOG_Telemetry_AddBoolParam
+# GOG_Telemetry_AddBoolParam
 
-  Adds a boolean parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent).
+This function adds a boolean parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent).
   <dl>
   </dl>
 
@@ -97,57 +94,58 @@ GOG_Telemetry_SendTelemetryEvent(eventType)
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_AddBoolParam(name,value)
-```
+> ```gml
+> GOG_Telemetry_AddBoolParam(name, value)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the parameter or **empty string** when adding a value to an array.|
-|value|bool|The value of the parameter.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the parameter or **empty string** when adding a value to an array.|
+|value|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value of the parameter.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world")
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name) 
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam() 
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_AddFloatParam">GOG_Telemetry_AddFloatParam
+# GOG_Telemetry_AddFloatParam
 
-  Adds a float parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent).
+This function adds a float parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent).
   <dl>
   </dl>
 
@@ -155,57 +153,58 @@ GOG_Telemetry_SendTelemetryEvent(eventType)
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_AddFloatParam(name,value)
-```
+> ```gml
+> GOG_Telemetry_AddFloatParam(name, value)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the parameter or **empty string** when adding a value to an array.|
-|value|float|The value of the parameter.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the parameter or **empty string** when adding a value to an array.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value of the parameter.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world")
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name) 
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam() 
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_AddIntParam">GOG_Telemetry_AddIntParam
+# GOG_Telemetry_AddIntParam
 
-  Adds an integer parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent).
+This function adds an integer parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent).
   <dl>
   </dl>
 
@@ -213,493 +212,505 @@ GOG_Telemetry_SendTelemetryEvent(eventType)
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_AddIntParam(name,value)
-```
+> ```gml
+> GOG_Telemetry_AddIntParam(name, value)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the parameter or **empty string** when adding a value to an array.|
-|value|int|The value of the parameter.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the parameter or **empty string** when adding a value to an array.|
+|value|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The value of the parameter.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world")
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name) 
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam() 
+GOG_Telemetry_AddObjectParam(name) ;
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_AddObjectParam">GOG_Telemetry_AddObjectParam
+# GOG_Telemetry_AddObjectParam
 
-  Adds an object parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent).
+This function adds an object parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_AddObjectParam(name)
-```
+> ```gml
+> GOG_Telemetry_AddObjectParam(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the parameter or **empty string** when adding a value to an array.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the parameter or **empty string** when adding a value to an array.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world")
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name) 
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam() 
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_AddStringParam">GOG_Telemetry_AddStringParam
+# GOG_Telemetry_AddStringParam
 
-  Adds a string parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent).
+This function adds a string parameter to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_AddStringParam(name,value)
-```
+> ```gml
+> GOG_Telemetry_AddStringParam(name, value)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the parameter or **empty string** when adding a value to an array.|
-|value|bool|The value of the parameter.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the parameter or **empty string** when adding a value to an array.|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value of the parameter.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world")
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name) 
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam() 
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_ClearParams">GOG_Telemetry_ClearParams
+# GOG_Telemetry_ClearParams
 
-  Clears all parameters that may have been set so far at any level.
+This function clears all parameters that may have been set so far at any level.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_ClearParams()
-```
+> ```gml
+> GOG_Telemetry_ClearParams()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world") 
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name)  
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()  
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_CloseParam">GOG_Telemetry_CloseParam
+# GOG_Telemetry_CloseParam
 
-  Closes an object or array parameter and leaves its scope.
+This function closes an object or array parameter and leaves its scope.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_CloseParam()
-```
+> ```gml
+> GOG_Telemetry_CloseParam()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world") 
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name)  
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()  
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_GetVisitID">GOG_Telemetry_GetVisitID
+# GOG_Telemetry_GetVisitID
 
-  Retrieves current VisitID.
+This function retrieves the current VisitID.
+
+> [!NOTE]
+>
+>  Visit ID is used to link subsequent telemetry events that corresponds to the same action (e.g. game session).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> GOG_Telemetry_GetVisitID()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+**Example:**
+
+```gml
+var _VisitID = GOG_Telemetry_GetVisitID();
+```
+The code above provides a simple usage example.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# GOG_Telemetry_ResetVisitID
+
+This function resets the current VisitID.
 
 > **:information_source: NOTE**
 >
-> Visit ID is used to link subsequent telemetry events that corresponds to the same action (e.x. game session).
+> The visit ID is used to link subsequent telemetry events that correspond to the same action (e.g. game session).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_GetVisitID()
-```
+> ```gml
+> GOG_Telemetry_ResetVisitID()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-var VisitID = GOG_Telemetry_GetVisitID()
+GOG_Telemetry_ResetVisitID();
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_ResetVisitID">GOG_Telemetry_ResetVisitID
+# GOG_Telemetry_SendAnonymousTelemetryEvent
 
-  Resets current VisitID.
-
-> **:information_source: NOTE**
->
-> Visit ID is used to link subsequent telemetry events that corresponds to the same action (e.x. game session).
+This function sends an anonymous telemetry event.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_ResetVisitID()
-```
-
-<br>
-
-**Returns:**
-
-```gml
-undefined
-```
-
-<br>
-
-**Example:**
-
-```gml
-GOG_Telemetry_ResetVisitID()
-```
-  The code above provides a simple usage example.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GOG_Telemetry_SendAnonymousTelemetryEvent">GOG_Telemetry_SendAnonymousTelemetryEvent
-
-  Sends an anonymous telemetry event.
-
-<br>
-
-**Syntax:**
-
-```gml
-GOG_Telemetry_SendAnonymousTelemetryEvent(eventType)
-```
+> ```gml
+> GOG_Telemetry_SendAnonymousTelemetryEvent(eventType)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|eventType|string|The type of the event.|
+|eventType|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of the event.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world")
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name) 
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam() 
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendAnonymousTelemetryEvent(eventType)
-
+GOG_Telemetry_SendAnonymousTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_SendTelemetryEvent">GOG_Telemetry_SendTelemetryEvent
+# GOG_Telemetry_SendTelemetryEvent
 
-  Sends a telemetry event.
+This function sends a telemetry event.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_SendTelemetryEvent(eventType)
-```
+> ```gml
+> GOG_Telemetry_SendTelemetryEvent(eventType)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|eventType|string|The type of the event.|
+|eventType|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of the event.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_ClearParams()
-GOG_Telemetry_AddStringParam("hello","world") 
+GOG_Telemetry_ClearParams();
+GOG_Telemetry_AddStringParam("hello", "world");
 
-GOG_Telemetry_AddArrayParam (name)
-GOG_Telemetry_AddIntParam("int",123)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()
+GOG_Telemetry_AddArrayParam (name);
+GOG_Telemetry_AddIntParam("int", 123);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_AddObjectParam(name)  
-GOG_Telemetry_AddBoolParam("bool",true)
-GOG_Telemetry_AddFloatParam("float", 987.765)
-GOG_Telemetry_CloseParam()  
+GOG_Telemetry_AddObjectParam(name);
+GOG_Telemetry_AddBoolParam("bool", true);
+GOG_Telemetry_AddFloatParam("float", 987.765);
+GOG_Telemetry_CloseParam();
 
-GOG_Telemetry_SendTelemetryEvent(eventType)
-
+GOG_Telemetry_SendTelemetryEvent(eventType);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Telemetry_SetSamplingClass">GOG_Telemetry_SetSamplingClass
+# GOG_Telemetry_SetSamplingClass
 
-  Sets a sampling class to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](#GOG_Telemetry_SendTelemetryEvent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](#GOG_Telemetry_SendAnonymousTelemetryEvent).
+This function sets a sampling class to be applied next time you call [GOG_Telemetry_SendTelemetryEvent](telemetry#gog_telemetry_sendtelemetryevent) or [GOG_Telemetry_SendAnonymousTelemetryEvent](telemetry#gog_telemetry_sendanonymoustelemetryevent).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Telemetry_SetSamplingClass(name)
-```
+> ```gml
+> GOG_Telemetry_SetSamplingClass(name)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|name|string|The name of the sampling class.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the sampling class.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Telemetry_SetSamplingClass(name)
+GOG_Telemetry_SetSamplingClass(name);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
-
----
+<br>

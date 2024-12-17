@@ -1,187 +1,189 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Storage">Storage
+# **Storage**
 
-  This is a module for managing of cloud storage files.
+This is a module for managing cloud storage files.
 
 ## Functions
 
-  The following functions are provided to interact with this module:
+This module offers a collection of functions designed to address specific tasks and provide utilities for various purposes. Explore the available functions to make the most of the functionalities provided by this module.
 
-* [GOG_Storage_DownloadSharedFile](#GOG_Storage_DownloadSharedFile)
-* [GOG_Storage_FileDelete](#GOG_Storage_FileDelete)
-* [GOG_Storage_FileExists](#GOG_Storage_FileExists)
-* [GOG_Storage_FileRead](#GOG_Storage_FileRead)
-* [GOG_Storage_FileShare](#GOG_Storage_FileShare)
-* [GOG_Storage_FileWrite](#GOG_Storage_FileWrite)
-* [GOG_Storage_GetDownloadedSharedFileByIndex](#GOG_Storage_GetDownloadedSharedFileByIndex)
-* [GOG_Storage_GetDownloadedSharedFileCount](#GOG_Storage_GetDownloadedSharedFileCount)
-* [GOG_Storage_GetFileCount](#GOG_Storage_GetFileCount)
-* [GOG_Storage_GetFileNameByIndex](#GOG_Storage_GetFileNameByIndex)
-* [GOG_Storage_GetFileSize](#GOG_Storage_GetFileSize)
-* [GOG_Storage_GetFileTimestamp](#GOG_Storage_GetFileTimestamp)
-* [GOG_Storage_GetSharedFileName](#GOG_Storage_GetSharedFileName)
-* [GOG_Storage_GetSharedFileOwner](#GOG_Storage_GetSharedFileOwner)
-* [GOG_Storage_GetSharedFileSize](#GOG_Storage_GetSharedFileSize)
-* [GOG_Storage_SharedFileClose](#GOG_Storage_SharedFileClose)
-* [GOG_Storage_SharedFileRead](#GOG_Storage_SharedFileRead)
+* [GOG_Storage_DownloadSharedFile](storage#gog_storage_downloadsharedfile)
+* [GOG_Storage_FileDelete](storage#gog_storage_filedelete)
+* [GOG_Storage_FileExists](storage#gog_storage_fileexists)
+* [GOG_Storage_FileRead](storage#gog_storage_fileread)
+* [GOG_Storage_FileShare](storage#gog_storage_fileshare)
+* [GOG_Storage_FileWrite](storage#gog_storage_filewrite)
+* [GOG_Storage_GetDownloadedSharedFileByIndex](storage#gog_storage_getdownloadedsharedfilebyindex)
+* [GOG_Storage_GetDownloadedSharedFileCount](storage#gog_storage_getdownloadedsharedfilecount)
+* [GOG_Storage_GetFileCount](storage#gog_storage_getfilecount)
+* [GOG_Storage_GetFileNameByIndex](storage#gog_storage_getfilenamebyindex)
+* [GOG_Storage_GetFileSize](storage#gog_storage_getfilesize)
+* [GOG_Storage_GetFileTimestamp](storage#gog_storage_getfiletimestamp)
+* [GOG_Storage_GetSharedFileName](storage#gog_storage_getsharedfilename)
+* [GOG_Storage_GetSharedFileOwner](storage#gog_storage_getsharedfileowner)
+* [GOG_Storage_GetSharedFileSize](storage#gog_storage_getsharedfilesize)
+* [GOG_Storage_SharedFileClose](storage#gog_storage_sharedfileclose)
+* [GOG_Storage_SharedFileRead](storage#gog_storage_sharedfileread)
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_DownloadSharedFile">GOG_Storage_DownloadSharedFile
+# GOG_Storage_DownloadSharedFile
 
-  Downloads previously shared file.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function downloads a previously shared file.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_DownloadSharedFile(sharedFileID)
-```
+> ```gml
+> GOG_Storage_DownloadSharedFile(sharedFileID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|sharedFileID|int64|The ID of the shared file.|
+|sharedFileID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the shared file.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Storage_DownloadSharedFile"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|sharedFileID|string|The ID of the shared file.|
-|fileName|string|Name of the shared file|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Storage_DownloadSharedFile"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|sharedFileID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the shared file.|
+|fileName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the shared file|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Storage_DownloadSharedFile(sharedFileID)
+GOG_Storage_DownloadSharedFile(sharedFileID);
 ```
-  The code sample above starts a task for download a shared file, which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task to download a shared file. The results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
 
 ```gml
 if (async_load[? "type"] == "GOG_Storage_DownloadSharedFile")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    var sharedFileID = async_load[?"sharedFileID"]
-    var fileName = async_load[?"fileName"]
+    var _sharedFileID = async_load[?"sharedFileID"];
+    var _fileName = async_load[?"fileName"];
 
-    show_debug_message("DownloadSharedFile SUCCESS")
+    show_debug_message("DownloadSharedFile SUCCESS");
 }
-
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
-<br><br>
+<br>
+
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_FileDelete">GOG_Storage_FileDelete
+# GOG_Storage_FileDelete
 
-  Deletes the file.
+This function deletes the given file.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
+>  REQUIREMENT The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_FileDelete(fileName)
-```
+> ```gml
+> GOG_Storage_FileDelete(fileName)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|fileName|string|The name of the file in the form of a path|
+|fileName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file in the form of a path|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Storage_FileDelete (fileName)
+GOG_Storage_FileDelete(fileName);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_FileExists">GOG_Storage_FileExists
+# GOG_Storage_FileExists
 
-  Returns if the file exists.
+This function returns if the given file exists.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
+>  REQUIREMENT The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_FileExists(fileName)
-```
+> ```gml
+> GOG_Storage_FileExists(fileName)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|fileName|string|The name of the file in the form of a path|
+|fileName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file in the form of a path|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -193,216 +195,227 @@ if(GOG_Storage_FileExists(fileName))
    //File exists, do something
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_FileRead">GOG_Storage_FileRead
+# GOG_Storage_FileRead
 
-  Reads file content into the buffer.
+This function reads file content into the buffer.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
+>  REQUIREMENT The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
 
-> <span class="warning">WARNING This function creates a new buffer everytime it is called you need to ensure you correctly delete the buffer when you don&#39;t need it anymore using the [buffer_delete](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
+> [!WARNING]
+>
+>  This function creates a new buffer everytime it is called, unless a buffer is already specified. You need to ensure you correctly delete the buffer when you don&#39;t need it anymore using the [buffer_delete](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_FileRead(fileName)
-```
+> ```gml
+> GOG_Storage_FileRead(fileName, bufferID=undefined, byteOffset=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|fileName|string|The name of the file in the form of a path|
+|fileName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file in the form of a path|
+|bufferID|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|OPTIONAL: use an existing buffer instead of allocating a new one|
+|byteOffset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|OPTIONAL: write data to a specific offset in the buffer|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-id.buffer
-```
+> [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var buffer = GOG_Storage_FileRead(fileName)
+var _buffer = GOG_Storage_FileRead(fileName);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_FileShare">GOG_Storage_FileShare
+# GOG_Storage_FileShare
 
-  Uploads the file for sharing.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function uploads the file for sharing.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
+>  REQUIREMENT The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_FileShare(fileName)
-```
+> ```gml
+> GOG_Storage_FileShare(fileName)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|fileName|string|The name of the file in the form of a path|
+|fileName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file in the form of a path|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Storage_FileShare"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|sharedFileID|string|The ID of the shared file.|
-|fileName|string|Name of the shared file|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Storage_FileShare"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|sharedFileID|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the shared file.|
+|fileName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the shared file|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Storage_FileShare(fileName)
+GOG_Storage_FileShare(fileName);
 ```
-  The code sample above starts a task for sharing a file, which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task for sharing a file, which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
 
 ```gml
 if (async_load[? "type"] == "GOG_Storage_FileShare")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    var sharedFileID = async_load[?"sharedFileID"]
-    var fileName = async_load[?"fileName"]
+    var _sharedFileID = async_load[?"sharedFileID"];
+    var _fileName = async_load[?"fileName"];
 
-    show_debug_message("FileShare SUCCESS")
+    show_debug_message("FileShare SUCCESS");
 }
 
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_FileWrite">GOG_Storage_FileWrite
+# GOG_Storage_FileWrite
 
-  Writes data into the file.
+This function writes data into the file.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed. 
+>  REQUIREMENT The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> The files created using this method will be stored in GOG Galaxy internal directory and should be accessed only via Galaxy SDK methods.
+>  The files created using this method will be stored in GOG Galaxy internal directory and should be accessed only via Galaxy SDK methods.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_FileWrite(fileName, buffer)
-```
+> ```gml
+> GOG_Storage_FileWrite(fileName, buffer)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|fileName|filename|Name of the file|
-|buffer|id.buffer|Buffer with data|
+|fileName|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Name of the file|
+|buffer|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|Buffer with data|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-
-GOG_Storage_FileWrite(fileName, buffer)
+GOG_Storage_FileWrite(fileName, buffer);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetDownloadedSharedFileByIndex">GOG_Storage_GetDownloadedSharedFileByIndex
+# GOG_Storage_GetDownloadedSharedFileByIndex
 
-  Returns the ID of the open downloaded shared file.
+This function returns the ID of the open downloaded shared file.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetDownloadedSharedFileByIndex(index)
-```
+> ```gml
+> GOG_Storage_GetDownloadedSharedFileByIndex(index)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|index|real|Index as an integer in the range of [0, number of open downloaded shared files).|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index as an integer in the range of [0, number of open downloaded shared files].|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -411,44 +424,44 @@ real
 ```gml
 for(var i = 0 ; i < GetDownloadedSharedFileCount() ; i++)
 {
-   var sharedFileID= GOG_Storage_GetDownloadedSharedFileByIndex(index)
-   var fileName = GOG_Storage_GetSharedFileName(sharedFileID)
-   var fileSize = GOG_Storage_GetSharedFileSize(sharedFileID)
-   var owner = GOG_Storage_GetSharedFileOwner( sharedFileID )
-   var buffer = GOG_Storage_SharedFileRead(sharedFileID )
+   var _sharedFileID= GOG_Storage_GetDownloadedSharedFileByIndex(i);
+   var _fileName = GOG_Storage_GetSharedFileName(_sharedFileID);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_sharedFileID);
+   var _owner = GOG_Storage_GetSharedFileOwner(_sharedFileID);
+   var _buffer = GOG_Storage_SharedFileRead(_sharedFileID);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetDownloadedSharedFileCount">GOG_Storage_GetDownloadedSharedFileCount
+# GOG_Storage_GetDownloadedSharedFileCount
 
-  Returns the number of open downloaded shared files.
-  <dl>
-  </dl>
+This function returns the number of open downloaded shared files.
 
 <br>
 
 **Syntax:**
 
-```gml
-GetDownloadedSharedFileCount()
-```
+> ```gml
+> GOG_Storage_GetDownloadedSharedFileCount()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -457,42 +470,44 @@ real
 ```gml
 for(var i = 0 ; i < GetDownloadedSharedFileCount() ; i++)
 {
-   var sharedFileID= GOG_Storage_GetDownloadedSharedFileByIndex(index)
-   var fileName = GOG_Storage_GetSharedFileName(sharedFileID)
-   var fileSize = GOG_Storage_GetSharedFileSize(sharedFileID)
-   var owner = GOG_Storage_GetSharedFileOwner(sharedFileID)
-   var buffer = GOG_Storage_SharedFileRead(sharedFileID)
+   var _sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(i);
+   var _fileName = GOG_Storage_GetSharedFileName(_sharedFileID);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_sharedFileID);
+   var _owner = GOG_Storage_GetSharedFileOwner(_sharedFileID);
+   var _buffer = GOG_Storage_SharedFileRead(_sharedFileID);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetFileCount">GOG_Storage_GetFileCount
+# GOG_Storage_GetFileCount
 
-  Returns number of the files in the storage.
+This function returns the number of files in the storage.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetFileCount()
-```
+> ```gml
+> GOG_Storage_GetFileCount()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -501,45 +516,47 @@ real
 ```gml
 for(i = 0 ; i < GOG_Storage_GetFileCount() ; i++)
 {
-   var filename = GOG_Storage_GetFileNameByIndex(i)
-   var fileSize = GOG_Storage_GetFileSize(filename)
-   var fileTimestamp = GOG_Storage_GetFileTimestamp(filename)
-   var fileSize = GOG_Storage_GetSharedFileSize(filename)
+   var _filename = GOG_Storage_GetFileNameByIndex(i);
+   var _fileSize = GOG_Storage_GetFileSize(_filename);
+   var _fileTimestamp = GOG_Storage_GetFileTimestamp(_filename);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_filename);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetFileNameByIndex">GOG_Storage_GetFileNameByIndex
+# GOG_Storage_GetFileNameByIndex
 
-  Returns name of the file.
+This function returns the name of the file.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetFileNameByIndex(index)
-```
+> ```gml
+> GOG_Storage_GetFileNameByIndex(index)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|index|int64|The index as an integer in the range of [0, number of files).|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The index as an integer in the range of [0, number of files].|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -548,49 +565,51 @@ string
 ```gml
 for(i = 0 ; i < GOG_Storage_GetFileCount() ; i++)
 {
-   var filename = GOG_Storage_GetFileNameByIndex(i)
-   var fileSize = GOG_Storage_GetFileSize(filename)
-   var fileTimestamp = GOG_Storage_GetFileTimestamp(filename)
-   var fileSize = GOG_Storage_GetSharedFileSize(filename)
+   var _filename = GOG_Storage_GetFileNameByIndex(i);
+   var _fileSize = GOG_Storage_GetFileSize(__filename);
+   var _fileTimestamp = GOG_Storage_GetFileTimestamp(_filename);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_filename);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetFileSize">GOG_Storage_GetFileSize
+# GOG_Storage_GetFileSize
 
-  Returns the size of the file.
+This function returns the size of the file.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
+>  REQUIREMENT The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetFileSize(filename)
-```
+> ```gml
+> GOG_Storage_GetFileSize(filename)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|string|The name of the file in the form of a path.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file in the form of a path.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -599,49 +618,51 @@ real
 ```gml
 for(i = 0 ; i < GOG_Storage_GetFileCount() ; i++)
 {
-   var filename = GOG_Storage_GetFileNameByIndex(i)
-   var fileSize = GOG_Storage_GetFileSize(filename)
-   var fileTimestamp = GOG_Storage_GetFileTimestamp(filename)
-   var fileSize = GOG_Storage_GetSharedFileSize(filename)
+   var _filename = GOG_Storage_GetFileNameByIndex(i);
+   var _fileSize = GOG_Storage_GetFileSize(_filename);
+   var _fileTimestamp = GOG_Storage_GetFileTimestamp(_filename);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_filename);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetFileTimestamp">GOG_Storage_GetFileTimestamp
+# GOG_Storage_GetFileTimestamp
 
-  Returns the timestamp of the last file modification.
+This function returns the timestamp of the last file modification.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
+>  REQUIREMENT The name that specifies the file has to be provided in the form of a relative path that uses slashes as separators. Every part of the path must not refer to any special or restricted name on any of the supported platforms. Backslashes are not allowed.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetFileTimestamp(filename)
-```
+> ```gml
+> GOG_Storage_GetFileTimestamp(filename)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|filename|string|The name of the file in the form of a path.|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the file in the form of a path.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -650,45 +671,47 @@ real
 ```gml
 for(i = 0 ; i < GOG_Storage_GetFileCount() ; i++)
 {
-   var filename = GOG_Storage_GetFileNameByIndex(i)
-   var fileSize = GOG_Storage_GetFileSize(filename)
-   var fileTimestamp = GOG_Storage_GetFileTimestamp(filename)
-   var fileSize = GOG_Storage_GetSharedFileSize(filename)
+   var _filename = GOG_Storage_GetFileNameByIndex(i);
+   var _fileSize = GOG_Storage_GetFileSize(_filename);
+   var _fileTimestamp = GOG_Storage_GetFileTimestamp(_filename);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_filename);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetSharedFileName">GOG_Storage_GetSharedFileName
+# GOG_Storage_GetSharedFileName
 
-  Gets name of downloaded shared file.
+This function gets the name of a downloaded shared file.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetSharedFileName(sharedFileID)
-```
+> ```gml
+> GOG_Storage_GetSharedFileName(sharedFileID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|sharedFileID|int64|The ID of the shared file.|
+|sharedFileID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the shared file.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -697,46 +720,48 @@ string
 ```gml
 for(var i = 0 ; i < GetDownloadedSharedFileCount() ; i++)
 {
-   var sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(index)
-   var fileName = GOG_Storage_GetSharedFileName(sharedFileID)
-   var fileSize = GOG_Storage_GetSharedFileSize(sharedFileID)
-   var owner = GOG_Storage_GetSharedFileOwner(sharedFileID)
-   var buffer = GOG_Storage_SharedFileRead(sharedFileID)
+   var _sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(i);
+   var _fileName = GOG_Storage_GetSharedFileName(_sharedFileID);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_sharedFileID);
+   var _owner = GOG_Storage_GetSharedFileOwner(_sharedFileID);
+   var _buffer = GOG_Storage_SharedFileRead(_sharedFileID);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetSharedFileOwner">GOG_Storage_GetSharedFileOwner
+# GOG_Storage_GetSharedFileOwner
 
-  Gets the owner ([GalaxyID](User#GalaxyID)) of downloaded shared file.
+This function gets the owner [GalaxyID](user#galaxyid) of a downloaded shared file.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetSharedFileOwner(sharedFileID)
-```
+> ```gml
+> GOG_Storage_GetSharedFileOwner(sharedFileID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|sharedFileID|int64|The ID of the shared file.|
+|sharedFileID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the shared file.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-struct (GalaxyID)
-```
+> [GalaxyID](user#galaxyid)
 
 <br>
 
@@ -745,46 +770,48 @@ struct (GalaxyID)
 ```gml
 for(var i = 0 ; i < GetDownloadedSharedFileCount() ; i++)
 {
-   var sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(index)
-   var fileName = GOG_Storage_GetSharedFileName(sharedFileID)
-   var fileSize = GOG_Storage_GetSharedFileSize(sharedFileID)
-   var owner = GOG_Storage_GetSharedFileOwner(sharedFileID)
-   var buffer = GOG_Storage_SharedFileRead(sharedFileID)
+   var _sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(i);
+   var _fileName = GOG_Storage_GetSharedFileName(sharedFileID);
+   var _fileSize = GOG_Storage_GetSharedFileSize(sharedFileID);
+   var _owner = GOG_Storage_GetSharedFileOwner(sharedFileID);
+   var _buffer = GOG_Storage_SharedFileRead(sharedFileID);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_GetSharedFileSize">GOG_Storage_GetSharedFileSize
+# GOG_Storage_GetSharedFileSize
 
-  Gets size of downloaded shared file.
+This function gets the size of a downloaded shared file.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_GetSharedFileSize(sharedFileID)
-```
+> ```gml
+> GOG_Storage_GetSharedFileSize(sharedFileID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|sharedFileID|int64|The ID of the shared file.|
+|sharedFileID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the shared file.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -793,92 +820,97 @@ real
 ```gml
 for(var i = 0 ; i < GetDownloadedSharedFileCount() ; i++)
 {
-   var sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(index)
-   var fileName = GOG_Storage_GetSharedFileName(sharedFileID)
-   var fileSize = GOG_Storage_GetSharedFileSize(sharedFileID)
-   var owner = GOG_Storage_GetSharedFileOwner(sharedFileID)
-   var buffer = GOG_Storage_SharedFileRead(sharedFileID)
+   var _sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(i);
+   var _fileName = GOG_Storage_GetSharedFileName(_sharedFileID);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_sharedFileID);
+   var _owner = GOG_Storage_GetSharedFileOwner(_sharedFileID);
+   var _buffer = GOG_Storage_SharedFileRead(_sharedFileID);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_SharedFileClose">GOG_Storage_SharedFileClose
+# GOG_Storage_SharedFileClose
 
-  Closes downloaded shared file and frees the memory.
+This function closes the given downloaded shared file and frees the memory.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_SharedFileClose(sharedFileID)
-```
+> ```gml
+> GOG_Storage_SharedFileClose(sharedFileID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|sharedFileID|int64|The ID of the shared file.|
+|sharedFileID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the shared file.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Storage_SharedFileClose(sharedFileID)
+GOG_Storage_SharedFileClose(sharedFileID);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Storage_SharedFileRead">GOG_Storage_SharedFileRead
+# GOG_Storage_SharedFileRead
 
-  Reads downloaded shared file content into the buffer.
+This function reads the given downloaded shared file's contents into the buffer.
 
-> <span class="warning">WARNING This function creates a new buffer everytime it is called you need to ensure you correctly delete the buffer when you don&#39;t need it anymore using the [buffer_delete](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
-
-  <dl>
-  </dl>
+> [!WARNING]
+>
+>  This function creates a new buffer everytime it is called, unless a buffer is already specified. You need to ensure you correctly delete the buffer when you don't need it anymore using the [buffer_delete](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Storage_SharedFileRead(sharedFileID)
-```
+> ```gml
+> GOG_Storage_SharedFileRead(sharedFileID, bufferID=undefined, byteOffset=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|sharedFileID|int64|The ID of the shared file.|
+|sharedFileID|[Int64](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the shared file.|
+|bufferID|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|OPTIONAL: use an existing buffer instead of allocating a new one|
+|byteOffset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|OPTIONAL: write data to a specific offset in the buffer|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-id.buffer
-```
+> [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)
 
 <br>
 
@@ -887,16 +919,15 @@ id.buffer
 ```gml
 for(var i = 0 ; i < GetDownloadedSharedFileCount() ; i++)
 {
-   var sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(index)
-   var fileName = GOG_Storage_GetSharedFileName(sharedFileID)
-   var fileSize = GOG_Storage_GetSharedFileSize(sharedFileID)
-   var owner = GOG_Storage_GetSharedFileOwner(sharedFileID)
-   var buffer = GOG_Storage_SharedFileRead(sharedFileID)
+   var _sharedFileID = GOG_Storage_GetDownloadedSharedFileByIndex(i);
+   var _fileName = GOG_Storage_GetSharedFileName(_sharedFileID);
+   var _fileSize = GOG_Storage_GetSharedFileSize(_sharedFileID);
+   var _owner = GOG_Storage_GetSharedFileOwner(_sharedFileID);
+   var _buffer = GOG_Storage_SharedFileRead(_sharedFileID);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
-
----
+<br>

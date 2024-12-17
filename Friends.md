@@ -1,553 +1,584 @@
 <a id="top"></a>
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
 
-# <a name="Friends">Friends
-
-  This a module that manages social info and activities.
+# **Friends**
 
 ## Functions
 
-  The following functions are provided to interact with this module:
+Functions related to the Friends functionality.
 
-* [GOG_Friends_ClearRichPresence](#GOG_Friends_ClearRichPresence)
-* [GOG_Friends_DeleteFriend](#GOG_Friends_DeleteFriend)
-* [GOG_Friends_DeleteRichPresence](#GOG_Friends_DeleteRichPresence)
-* [GOG_Friends_FindUser](#GOG_Friends_FindUser)
-* [GOG_Friends_GetDefaultAvatarCriteria](#GOG_Friends_GetDefaultAvatarCriteria)
-* [GOG_Friends_GetFriendAvatarImageID](#GOG_Friends_GetFriendAvatarImageID)
-* [GOG_Friends_GetFriendAvatarImageRGBA](#GOG_Friends_GetFriendAvatarImageRGBA)
-* [GOG_Friends_GetFriendAvatarUrl](#GOG_Friends_GetFriendAvatarUrl)
-* [GOG_Friends_GetFriendByIndex](#GOG_Friends_GetFriendByIndex)
-* [GOG_Friends_GetFriendCount](#GOG_Friends_GetFriendCount)
-* [GOG_Friends_GetFriendInvitationByIndex](#GOG_Friends_GetFriendInvitationByIndex)
-* [GOG_Friends_GetFriendInvitationCount](#GOG_Friends_GetFriendInvitationCount)
-* [GOG_Friends_GetFriendPersonaName](#GOG_Friends_GetFriendPersonaName)
-* [GOG_Friends_GetFriendPersonaState](#GOG_Friends_GetFriendPersonaState)
-* [GOG_Friends_GetPersonaName](#GOG_Friends_GetPersonaName)
-* [GOG_Friends_GetPersonaState](#GOG_Friends_GetPersonaState)
-* [GOG_Friends_GetRichPresence](#GOG_Friends_GetRichPresence)
-* [GOG_Friends_GetRichPresenceByIndex](#GOG_Friends_GetRichPresenceByIndex)
-* [GOG_Friends_GetRichPresenceCount](#GOG_Friends_GetRichPresenceCount)
-* [GOG_Friends_GetRichPresenceKeyByIndex](#GOG_Friends_GetRichPresenceKeyByIndex)
-* [GOG_Friends_IsFriend](#GOG_Friends_IsFriend)
-* [GOG_Friends_IsFriendAvatarImageRGBAAvailable](#GOG_Friends_IsFriendAvatarImageRGBAAvailable)
-* [GOG_Friends_IsUserInformationAvailable](#GOG_Friends_IsUserInformationAvailable)
-* [GOG_Friends_IsUserInTheSameGame](#GOG_Friends_IsUserInTheSameGame)
-* [GOG_Friends_RequestFriendInvitationList](#GOG_Friends_RequestFriendInvitationList)
-* [GOG_Friends_RequestFriendList](#GOG_Friends_RequestFriendList)
-* [GOG_Friends_RequestRichPresence](#GOG_Friends_RequestRichPresence)
-* [GOG_Friends_RequestSentFriendInvitationList](#GOG_Friends_RequestSentFriendInvitationList)
-* [GOG_Friends_RequestUserInformation](#GOG_Friends_RequestUserInformation)
-* [GOG_Friends_RespondToFriendInvitation](#GOG_Friends_RespondToFriendInvitation)
-* [GOG_Friends_SendFriendInvitation](#GOG_Friends_SendFriendInvitation)
-* [GOG_Friends_SendInvitation](#GOG_Friends_SendInvitation)
-* [GOG_Friends_SetDefaultAvatarCriteria](#GOG_Friends_SetDefaultAvatarCriteria)
-* [GOG_Friends_SetRichPresence](#GOG_Friends_SetRichPresence)
-* [GOG_Friends_ShowOverlayInviteDialog](#GOG_Friends_ShowOverlayInviteDialog)
+* [GOG_Friends_ClearRichPresence](friends#gog_friends_clearrichpresence)
+* [GOG_Friends_DeleteFriend](friends#gog_friends_deletefriend)
+* [GOG_Friends_DeleteRichPresence](friends#gog_friends_deleterichpresence)
+* [GOG_Friends_FindUser](friends#gog_friends_finduser)
+* [GOG_Friends_GetDefaultAvatarCriteria](friends#gog_friends_getdefaultavatarcriteria)
+* [GOG_Friends_GetFriendAvatarImageID](friends#gog_friends_getfriendavatarimageid)
+* [GOG_Friends_GetFriendAvatarImageRGBA](friends#gog_friends_getfriendavatarimagergba)
+* [GOG_Friends_GetFriendAvatarUrl](friends#gog_friends_getfriendavatarurl)
+* [GOG_Friends_GetFriendByIndex](friends#gog_friends_getfriendbyindex)
+* [GOG_Friends_GetFriendCount](friends#gog_friends_getfriendcount)
+* [GOG_Friends_GetFriendInvitationByIndex](friends#gog_friends_getfriendinvitationbyindex)
+* [GOG_Friends_GetFriendInvitationCount](friends#gog_friends_getfriendinvitationcount)
+* [GOG_Friends_GetFriendPersonaName](friends#gog_friends_getfriendpersonaname)
+* [GOG_Friends_GetFriendPersonaState](friends#gog_friends_getfriendpersonastate)
+* [GOG_Friends_GetPersonaName](friends#gog_friends_getpersonaname)
+* [GOG_Friends_GetPersonaState](friends#gog_friends_getpersonastate)
+* [GOG_Friends_GetRichPresence](friends#gog_friends_getrichpresence)
+* [GOG_Friends_GetRichPresenceByIndex](friends#gog_friends_getrichpresencebyindex)
+* [GOG_Friends_GetRichPresenceCount](friends#gog_friends_getrichpresencecount)
+* [GOG_Friends_GetRichPresenceKeyByIndex](friends#gog_friends_getrichpresencekeybyindex)
+* [GOG_Friends_IsFriend](friends#gog_friends_isfriend)
+* [GOG_Friends_IsFriendAvatarImageRGBAAvailable](friends#gog_friends_isfriendavatarimagergbaavailable)
+* [GOG_Friends_IsUserInformationAvailable](friends#gog_friends_isuserinformationavailable)
+* [GOG_Friends_IsUserInTheSameGame](friends#gog_friends_isuserinthesamegame)
+* [GOG_Friends_RequestFriendInvitationList](friends#gog_friends_requestfriendinvitationlist)
+* [GOG_Friends_RequestFriendList](friends#gog_friends_requestfriendlist)
+* [GOG_Friends_RequestRichPresence](friends#gog_friends_requestrichpresence)
+* [GOG_Friends_RequestSentFriendInvitationList](friends#gog_friends_requestsentfriendinvitationlist)
+* [GOG_Friends_RequestUserInformation](friends#gog_friends_requestuserinformation)
+* [GOG_Friends_RespondToFriendInvitation](friends#gog_friends_respondtofriendinvitation)
+* [GOG_Friends_SendFriendInvitation](friends#gog_friends_sendfriendinvitation)
+* [GOG_Friends_SendInvitation](friends#gog_friends_sendinvitation)
+* [GOG_Friends_SetDefaultAvatarCriteria](friends#gog_friends_setdefaultavatarcriteria)
+* [GOG_Friends_SetRichPresence](friends#gog_friends_setrichpresence)
+* [GOG_Friends_ShowOverlayInviteDialog](friends#gog_friends_showoverlayinvitedialog)
 
 ## Constants
 
-  These are the constants used by this module:
+Constants related to the Friends functionality.
 
-* [AvatarType](#AvatarType)
-* [PersonaState](#PersonaState)
+* [PersonaState](friends#personastate)
+* [AvatarType](friends#avatartype)
 
+## Structs
 
-<br><br>
+Structs related to the Friends functionality.
+
+* [FriendInvitationDetails](friends#friendinvitationdetails)
+* [RichPresenceProperty](friends#richpresenceproperty)
+
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_ClearRichPresence">GOG_Friends_ClearRichPresence
+# GOG_Friends_ClearRichPresence
 
-  Removes all rich presence data for the user.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+Removes all rich presence data for the user. This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_ClearRichPresence()
-```
+> ```gml
+> GOG_Friends_ClearRichPresence()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_ClearRichPresence"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_ClearRichPresence"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if the request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_ClearRichPresence()
+GOG_Friends_ClearRichPresence();
 ```
-  The code sample above starts a clear rich presence task which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a clear rich presence task which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_ClearRichPresence")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("ClearRichPresence SUCCESS")
+    show_debug_message("ClearRichPresence SUCCESS");
 }
-
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_DeleteFriend">GOG_Friends_DeleteFriend
+# GOG_Friends_DeleteFriend
 
-  Removes a user from the friend list.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function removes a user from the friend list.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_DeleteFriend(userID)
-```
+> ```gml
+> GOG_Friends_DeleteFriend(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The [GalaxyID](User#GalaxyID) of the user to be removed from the friend list.|
+|userID|[GalaxyID](user#galaxyid)|The [GalaxyID](user#galaxyid) of the user to be removed from the friend list.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_DeleteFriend"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|userID|struct|GOG Galaxy user identifier|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_DeleteFriend"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|userID|[GalaxyID](user#galaxyid)|GOG Galaxy user identifier|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_DeleteFriend(myFriendID)
+GOG_Friends_DeleteFriend(myFriendID);
 ```
-  The code sample above starts a friend deletion task which result can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+  The code sample above starts a friend deletion task which result can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_DeleteFriend")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    var deletedFriend = async_load[?"userID"]
-    show_debug_message("Friend Deleted")
+    var _deletedFriend = async_load[?"userID"];
+    show_debug_message("Friend Deleted");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_DeleteRichPresence">GOG_Friends_DeleteRichPresence
+# GOG_Friends_DeleteRichPresence
 
-  Removes the variable value under a specified name. If the variable doesn&#39;t exist method call has no effect.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function removes the variable value under a specified name. If the variable doesn't exist, the method call has no effect.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_DeleteRichPresence(key)
-```
+> ```gml
+> GOG_Friends_DeleteRichPresence(key)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|key|string|The name of the variable to be removed.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the variable to be removed.|
 
 <br>
 
-**Triggers:**
-
-```gml
-Asynchronous Social Event
-```
-
-|Key|Type|Description|
-|----|----|----|
-|type|string|`"GOG_Friends_DeleteRichPresence"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-
-<br>
-
-**Example:**
-
-```gml
-GOG_Friends_DeleteRichPresence("playing")
-```
-  The code sample above starts a rich presence delete task which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
-
-```gml
-if (async_load[? "type"] == "GOG_Friends_DeleteRichPresence")
-{
-    if (ds_map_exists(async_load,"error"))
-    {
-        show_debug_message(async_load[?"error"])
-        exit
-    }
-
-    show_debug_message("DeleteRichPresence SUCCESS")
-}
-
-```
-  This code sample provides an example of handling the returned callback data.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GOG_Friends_FindUser">GOG_Friends_FindUser
-
-  Finds a specified user.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
-
-<br>
-
-**Syntax:**
-
-```gml
-GOG_Friends_FindUser(userSpecifier)
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|userSpecifier|string|The specifier of the user.|
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_FindUser"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_DeleteRichPresence"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if the request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_FindUser(userSpecifier)
+GOG_Friends_DeleteRichPresence("playing");
 ```
-  The code sample above starts a find user task which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a rich presence delete task of which the results can be caught inside an [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+```gml
+if (async_load[? "type"] == "GOG_Friends_DeleteRichPresence")
+{
+    if (ds_map_exists(async_load, "error"))
+    {
+        show_debug_message(async_load[?"error"]);
+        exit;
+    }
+
+    show_debug_message("DeleteRichPresence SUCCESS");
+}
+```
+This code sample provides an example of handling the returned callback data.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# GOG_Friends_FindUser
+
+This function finds a specified user.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> GOG_Friends_FindUser(userSpecifier)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|userSpecifier|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The specifier of the user.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_FindUser"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+**Example:**
+
+```gml
+GOG_Friends_FindUser(userSpecifier);
+```
+The code sample above starts a find user task which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_FindUser")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
-    var user = async_load[?"userID"]
-    show_debug_message("FindUser SUCCESS")
+    var _user = async_load[?"userID"];
+    show_debug_message("FindUser SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetDefaultAvatarCriteria">GOG_Friends_GetDefaultAvatarCriteria
+# GOG_Friends_GetDefaultAvatarCriteria
 
-  Returns the default avatar criteria which is a real with the bit sum of default [AvatarType](#AvatarType).
+This function returns the default avatar criteria which is a [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) with the bit sum of the default [AvatarType](friends#avatartype).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetDefaultAvatarCriteria()
-```
+> ```gml
+> GOG_Friends_GetDefaultAvatarCriteria()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var AvatarCriteria = GOG_Friends_GetDefaultAvatarCriteria()
+var _AvatarCriteria = GOG_Friends_GetDefaultAvatarCriteria();
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendAvatarImageID">GOG_Friends_GetFriendAvatarImageID
+# GOG_Friends_GetFriendAvatarImageID
 
-  Returns the ID of the avatar of a specified user.
+This function returns the ID of the avatar of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!NOTE]
 >
-> Retrieve the avatar image first by calling [GOG_Friends_RequestUserInformation](#GOG_Friends_RequestUserInformation) with appropriate avatar criteria.
+>  This function returns the ID used internally by the GOG SDK. To get an actual avatar image as a sprite you can either get the image data using [GOG_Friends_GetFriendAvatarImageRGBA](friends#gog_friends_getfriendavatarimagergba) and create a sprite from the buffer data (using [buffer_set_surface](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_set_surface.htm) and [sprite_create_from_surface](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_create_from_surface.htm)) or add the sprite directly using [sprite_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Manipulation/sprite_add.htm) from the URL returned by [GOG_Friends_GetFriendAvatarUrl](friends#gog_friends_getfriendavatarurl).
+
+> [!WARNING]
+>
+>  REQUIREMENT Retrieve the avatar image first by calling [GOG_Friends_RequestUserInformation](friends#gog_friends_requestuserinformation) with appropriate avatar criteria.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendAvatarImageID(userID, avatarType)
-```
+> ```gml
+> GOG_Friends_GetFriendAvatarImageID(userID, avatarType)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-|avatarType|[AvatarType](#AvatarType)|The type of avatar. |
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+|avatarType|[AvatarType](friends#avatartype)|The type of avatar.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var ImageID = GOG_Friends_GetFriendAvatarImageID(userID, GOG_AVATAR_TYPE_SMALL)
+var _ImageID = GOG_Friends_GetFriendAvatarImageID(userID, GOG_AVATAR_TYPE_SMALL);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendAvatarImageRGBA">GOG_Friends_GetFriendAvatarImageRGBA
+# GOG_Friends_GetFriendAvatarImageRGBA
 
-  Copies the avatar of a specified user.
+This function copies the avatar of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](#GOG_Friends_RequestUserInformation).
+>  REQUIREMENT You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](friends#gog_friends_requestuserinformation).
 
-> **:information_source: NOTE**
+> [!NOTE]
 >
-> The size of the output buffer will be 4 * height * width (check [AvatarType,](#AvatarType) for width and height values).
+>  The size of the output buffer will be 4 * height * width (check [AvatarType](friends#avatartype) for width and height values).
 
-> <span class="warning">WARNING This function creates a new buffer everytime it is called you need to ensure you correctly delete the buffer when you don&#39;t need it anymore using the [buffer_delete](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
+> [!WARNING]
+>
+>  This function creates a new buffer everytime it is called, unless a buffer is already specified. You need to ensure you correctly delete the buffer when you don't need it anymore using the [buffer_delete](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/buffer_delete.htm) function. Failing to do so will result in memory leaks.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendAvatarImageRGBA(userID, avatarType)
-```
+> ```gml
+> GOG_Friends_GetFriendAvatarImageRGBA(userID, AvatarType, bufferID=undefined, byteOffset=undefined)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-|AvatarType|[AvatarType](#AvatarType)|The type of avatar.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+|AvatarType|[AvatarType](friends#avatartype)|The type of avatar.|
+|bufferID|[Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)|OPTIONAL: use an existing buffer instead of allocating a new one|
+|byteOffset|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|OPTIONAL: write data to a specific offset in the buffer|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-id.buffer
-```
+> [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-if(GOG_Friends_IsFriendAvatarImageRGBAAvailable(userID,GOG_AVATAR_TYPE_LARGE))
+if(GOG_Friends_IsFriendAvatarImageRGBAAvailable(userID, GOG_AVATAR_TYPE_LARGE))
 {
-    var buff = GOG_Friends_GetFriendAvatarImageRGBA(userID,GOG_AVATAR_TYPE_LARGE)
+    var _buff = GOG_Friends_GetFriendAvatarImageRGBA(userID, GOG_AVATAR_TYPE_LARGE);
 
-    var size = buffer_get_size(buff)
-    var L = sqrt(size/4)
+    var _size = buffer_get_size(_buff);
+    var _L = sqrt(_size/4);
 
-    surf = surface_create(L,L)
-    buffer_set_surface(buff,surf,0)
+    surf = surface_create(_L, _L);
+    buffer_set_surface(_buff, surf, 0);
 
-    buffer_delete(buff)
+    buffer_delete(_buff);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendAvatarUrl">GOG_Friends_GetFriendAvatarUrl
+# GOG_Friends_GetFriendAvatarUrl
 
-  Returns the URL of the avatar of a specified user.
+Returns the URL of the avatar of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](#GOG_Friends_RequestUserInformation).
+>  REQUIREMENT You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](friends#gog_friends_requestuserinformation).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendAvatarUrl(userID, AvatarType)
-```
+> ```gml
+> GOG_Friends_GetFriendAvatarUrl(userID, avatarType)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-|avatarType|[AvatarType](#AvatarType)|The type of avatar.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+|avatarType|[AvatarType](friends#avatartype)|The type of avatar.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var url = GOG_Friends_GetFriendAvatarUrl(userID, GOG_AVATAR_TYPE_SMALL)
+var _url = GOG_Friends_GetFriendAvatarUrl(userID, GOG_AVATAR_TYPE_SMALL);
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendByIndex">GOG_Friends_GetFriendByIndex
+# GOG_Friends_GetFriendByIndex
 
-  Returns the [GalaxyID](User#GalaxyID) for a friend.
+This function returns the [GalaxyID](user#galaxyid) for a friend.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the list of friends first by calling [GOG_Friends_RequestFriendList](#GOG_Friends_RequestFriendList).
+>  REQUIREMENT Retrieve the list of friends first by calling [GOG_Friends_RequestFriendList](friends#gog_friends_requestfriendlist).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendByIndex(index)
-```
+> ```gml
+> GOG_Friends_GetFriendByIndex(index)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|index|real|Index as an integer in the range of [0, number of friends).|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index as an integer in the range of [0, number of friends].|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-struct (GalaxyID)
-```
+> [GalaxyID](user#galaxyid)
 
 <br>
 
@@ -556,42 +587,44 @@ struct (GalaxyID)
 ```gml
 for(var a = 0 ; a < GOG_Friends_GetFriendCount() ; a++)
 {
-    var friendID = GOG_Friends_GetFriendByIndex(a),GOG_AVATAR_TYPE_LARGE)
+    var _friendID = GOG_Friends_GetFriendByIndex(a);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendCount">GOG_Friends_GetFriendCount
+# GOG_Friends_GetFriendCount
 
-  Returns the number of retrieved friends in the user&#39;s list of friends.
+This function returns the number of retrieved friends in the user's list of friends.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the list of friends first by calling [GOG_Friends_RequestFriendList](#GOG_Friends_RequestFriendList).
+>  REQUIREMENT Retrieve the list of friends first by calling [GOG_Friends_RequestFriendList](friends#gog_friends_requestfriendlist).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendCount()
-```
+> ```gml
+> GOG_Friends_GetFriendCount()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -600,47 +633,44 @@ real
 ```gml
 for(var a = 0 ; a < GOG_Friends_GetFriendCount() ; a++)
 {
-    var friendID = GOG_Friends_GetFriendByIndex(a),GOG_AVATAR_TYPE_LARGE)
+    var _friendID = GOG_Friends_GetFriendByIndex(a);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendInvitationByIndex">GOG_Friends_GetFriendInvitationByIndex
+# GOG_Friends_GetFriendInvitationByIndex
 
-  Reads the details of the friend invitation.
+This function reads the details of the friend invitation.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendInvitationByIndex(index)
-```
+> ```gml
+> GOG_Friends_GetFriendInvitationByIndex(index)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|index|real|Index as an integer in the range of [0, number of friend invitations).|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index as an integer in the range of [0, number of friend invitations].|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-struct
-```
-
-|Struct Member|Type|Description|
-|----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user who sent the invitation.|
-|sendTime|real|The time at which the friend invitation was sent.|
+> [FriendInvitationDetails](friends#friendinvitationdetails)
 
 <br>
 
@@ -649,40 +679,42 @@ struct
 ```gml
 for(var i = 0 ; i < GOG_Friends_GetFriendInvitationCount() ; i++)
 {
-    var struct = GOG_Friends_GetFriendInvitationByIndex(i)
-    var userID = struct.userID
-    var sendTime = struct.sendTime
+    var _struct = GOG_Friends_GetFriendInvitationByIndex(i);
+    var _userID = _struct.userID;
+    var _sendTime = _struct.sendTime;
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendInvitationCount">GOG_Friends_GetFriendInvitationCount
+# GOG_Friends_GetFriendInvitationCount
 
-  Returns the number of retrieved friend invitations.
+This function returns the number of retrieved friend invitations.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendInvitationCount()
-```
+> ```gml
+> GOG_Friends_GetFriendInvitationCount()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real
-```
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -691,93 +723,97 @@ real
 ```gml
 for(var i = 0 ; i < GOG_Friends_GetFriendInvitationCount() ; i++)
 {
-    var struct = GOG_Friends_GetFriendInvitationByIndex(i)
-    var userID = struct.userID
-    var sendTime = struct.sendTime
+    var _struct = GOG_Friends_GetFriendInvitationByIndex(i);
+    var _userID = _struct.userID;
+    var _sendTime = _struct.sendTime;
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendPersonaName">GOG_Friends_GetFriendPersonaName
+# GOG_Friends_GetFriendPersonaName
 
-  Returns the nickname of a specified user.
+This function returns the nickname of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](#GOG_Friends_RequestUserInformation).
+>  REQUIREMENT You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](friends#gog_friends_requestuserinformation).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendPersonaName(userID)
-```
+> ```gml
+> GOG_Friends_GetFriendPersonaName(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var name = GOG_Friends_GetFriendPersonaName(GOG_User_GetGalaxyID())
+var _name = GOG_Friends_GetFriendPersonaName(GOG_User_GetGalaxyID());
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetFriendPersonaState">GOG_Friends_GetFriendPersonaState
+# GOG_Friends_GetFriendPersonaState
 
-  Returns the state of a specified user, see [PersonaState](#PersonaState).
+This function returns the state of a specified user, see [PersonaState](friends#personastate).
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](#GOG_Friends_RequestUserInformation).
+>  REQUIREMENT You might need to retrieve the data first by calling [GOG_Friends_RequestUserInformation](friends#gog_friends_requestuserinformation).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetFriendPersonaState(userID)
-```
+> ```gml
+> GOG_Friends_GetFriendPersonaState(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real (PersonaState)
-```
+> [PersonaState](friends#personastate)
 
 <br>
 
@@ -789,72 +825,76 @@ if (GOG_Friends_GetFriendPersonaState(myFriendID) == GOG_PERSONA_STATE_ONLINE)
     //My friend is online, do something
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetPersonaName">GOG_Friends_GetPersonaName
+# GOG_Friends_GetPersonaName
 
-  Returns the user&#39;s nickname.
+This function returns the user's nickname.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetPersonaName()
-```
+> ```gml
+> GOG_Friends_GetPersonaName()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var name = GOG_Friends_GetPersonaName()
+var _name = GOG_Friends_GetPersonaName();
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetPersonaState">GOG_Friends_GetPersonaState
+# GOG_Friends_GetPersonaState
 
-  Returns the user&#39;s state.
+This function returns the user's state.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetPersonaState (userID)
-```
+> ```gml
+> GOG_Friends_GetPersonaState()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-real (PersonaState)
-```
+> [PersonaState](friends#personastate)
 
 <br>
 
@@ -866,145 +906,94 @@ if(GOG_Friends_GetPersonaState() == GOG_PERSONA_STATE_ONLINE)
     // I'm online right now
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetRichPresence">GOG_Friends_GetRichPresence
+# GOG_Friends_GetRichPresence
 
-  Returns the rich presence of a specified user.
+This function returns the rich presence of a specified user.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](#GOG_Friends_RequestRichPresence).
+>  REQUIREMENT Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](friends#gog_friends_requestrichpresence).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetRichPresence(key, userID)
-```
+> ```gml
+> GOG_Friends_GetRichPresence(key, userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|key|string|The name of the property of the user's rich presence.|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the property of the user's rich presence.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-string
-```
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-var value = GOG_Friends_GetRichPresence("playing",GOG_User_GetGalaxyID())
+var _value = GOG_Friends_GetRichPresence("playing", GOG_User_GetGalaxyID());
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetRichPresenceByIndex">GOG_Friends_GetRichPresenceByIndex
+# GOG_Friends_GetRichPresenceByIndex
 
-  Returns a property from the rich presence storage by index.
+Returns a property from the rich presence storage by index.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](#GOG_Friends_RequestRichPresence).
+>  REQUIREMENT Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](friends#gog_friends_requestrichpresence).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetRichPresenceByIndex(index, userID)
-```
+> ```gml
+> GOG_Friends_GetRichPresenceByIndex(index, userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|index|real|Index as an integer in the range of [0, number of entries).|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index as an integer in the range of [0, number of entries].|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-struct
-```
-
-|Struct Member|Type|Description|
-|----|----|----|
-|key|string|The name of the property of the user's rich presence.|
-|value|string|The value of the property.|
-
-<br>
-
-**Example:**
-
-```gml
-for(var i = 0 ; i < GOG_Friends_GetRichPresenceCount(GOG_User_GetGalaxyID()) ; i++)
-{
-    var struct = GOG_Friends_GetRichPresenceByIndex(i,GOG_User_GetGalaxyID())
-    var key = struct.key
-    var value = struct.value
-}
-```
-  The code above provides a simple usage example.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GOG_Friends_GetRichPresenceCount">GOG_Friends_GetRichPresenceCount
-
-  Returns the number of retrieved properties in user&#39;s rich presence.
-
-> **:warning: REQUIREMENT**
->
-> Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](#GOG_Friends_RequestRichPresence).
-
-<br>
-
-**Syntax:**
-
-```gml
-GOG_Friends_GetRichPresenceCount(userID)
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-
-<br>
-
-**Returns:**
-
-```gml
-real
-```
+> [RichPresenceProperty](friends#richpresenceproperty)
 
 <br>
 
@@ -1013,49 +1002,103 @@ real
 ```gml
 for(var i = 0 ; i < GOG_Friends_GetRichPresenceCount(GOG_User_GetGalaxyID()) ; i++)
 {
-    var struct = GOG_Friends_GetRichPresenceByIndex(i,GOG_User_GetGalaxyID())
-    var key = struct.key
-    var value = struct.value
+    var _struct = GOG_Friends_GetRichPresenceByIndex(i, GOG_User_GetGalaxyID());
+    var _key = _struct.key;
+    var _value = _struct.value;
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_GetRichPresenceKeyByIndex">GOG_Friends_GetRichPresenceKeyByIndex
+# GOG_Friends_GetRichPresenceCount
 
-  Returns a key from the rich presence storage by index.
+This function returns the number of retrieved properties in a user's rich presence.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](#GOG_Friends_RequestRichPresence).
+>  REQUIREMENT Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](friends#gog_friends_requestrichpresence).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_GetRichPresenceKeyByIndex(index, userID)
-```
+> ```gml
+> GOG_Friends_GetRichPresenceCount(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|index|real|Index as an integer in the range of [0, number of entries).|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+<br>
+
+**Example:**
+
 ```gml
-string
+for(var i = 0 ; i < GOG_Friends_GetRichPresenceCount(GOG_User_GetGalaxyID()) ; i++)
+{
+    var _struct = GOG_Friends_GetRichPresenceByIndex(i, GOG_User_GetGalaxyID());
+    var _key = _struct.key;
+    var _value = _struct.value;
+}
 ```
+The code above provides a simple usage example.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# GOG_Friends_GetRichPresenceKeyByIndex
+
+This function returns a key from the rich presence storage by index.
+
+> [!WARNING]
+>
+>  REQUIREMENT Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](friends#gog_friends_requestrichpresence).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> GOG_Friends_GetRichPresenceKeyByIndex(index, userID)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|index|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Index as an integer in the range of [0, number of entries].|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
 
 <br>
 
@@ -1064,46 +1107,48 @@ string
 ```gml
 for (var i = 0; i < GOG_Friends_GetRichPresenceCount(GOG_User_GetGalaxyID()); i++)
 {
-    var key = GOG_Friends_GetRichPresenceKeyByIndex(i,GOG_User_GetGalaxyID())
+    var _key = GOG_Friends_GetRichPresenceKeyByIndex(i, GOG_User_GetGalaxyID());
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_IsFriend">GOG_Friends_IsFriend
+# GOG_Friends_IsFriend
 
-  Checks if a specified user is a friend.
+This function checks if a specified user is a friend.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the list of friends first by calling [GOG_Friends_RequestFriendList](#GOG_Friends_RequestFriendList).
+>  REQUIREMENT Retrieve the list of friends first by calling [GOG_Friends_RequestFriendList](friends#gog_friends_requestfriendlist).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_IsFriend(userID)
-```
+> ```gml
+> GOG_Friends_IsFriend(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1115,92 +1160,96 @@ if (GOG_Friends_IsFriend(friendID))
     //Is my friend, do something
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_IsFriendAvatarImageRGBAAvailable">GOG_Friends_IsFriendAvatarImageRGBAAvailable
+# GOG_Friends_IsFriendAvatarImageRGBAAvailable
 
-  Checks if a specified avatar image is available.
+This function checks if a specified avatar image is available.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_IsFriendAvatarImageRGBAAvailable(userID, avatarID)
-```
+> ```gml
+> GOG_Friends_IsFriendAvatarImageRGBAAvailable(userID, avatarID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-|avatarID|[AvatarType](#AvatarType)|The type of avatar.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+|avatarID|[AvatarType](friends#avatartype)|The type of avatar.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
 **Example:**
 
 ```gml
-if (GOG_Friends_IsFriendAvatarImageRGBAAvailable(userID,GOG_AVATAR_TYPE_LARGE))
+if (GOG_Friends_IsFriendAvatarImageRGBAAvailable(userID, GOG_AVATAR_TYPE_LARGE))
 {
-    var buff = GOG_Friends_GetFriendAvatarImageRGBA(userID,GOG_AVATAR_TYPE_LARGE)
+    var _buff = GOG_Friends_GetFriendAvatarImageRGBA(userID, GOG_AVATAR_TYPE_LARGE);
 
-    var size = buffer_get_size(buff)
-    var L = sqrt(size/4)
+    var _size = buffer_get_size(_buff);
+    var _L = sqrt(_size/4);
 
-    surf = surface_create(L,L)
-    buffer_set_surface(buff,surf,0)
+    surf = surface_create(_L, _L);
+    buffer_set_surface(_buff, surf, 0);
 
-    buffer_delete(buff)
+    buffer_delete(_buff);
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_IsUserInformationAvailable">GOG_Friends_IsUserInformationAvailable
+# GOG_Friends_IsUserInformationAvailable
 
-  Checks if the information of specified user is available.
+Checks if the information of specified user is available.
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_IsUserInformationAvailable(userID)
-```
+> ```gml
+> GOG_Friends_IsUserInformationAvailable(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1209,46 +1258,48 @@ bool
 ```gml
 if (GOG_Friends_IsUserInformationAvailable(GOG_User_GetGalaxyID()))
 {
-   var name = GOG_Friends_GetPersonaName(GOG_User_GetGalaxyID())
+   var _name = GOG_Friends_GetPersonaName(GOG_User_GetGalaxyID());
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_IsUserInTheSameGame">GOG_Friends_IsUserInTheSameGame
+# GOG_Friends_IsUserInTheSameGame
 
-  Checks if a specified user is playing the same game.
+This function checks if a specified user is playing the same game.
 
-> **:warning: REQUIREMENT**
+> [!WARNING]
 >
-> Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](#GOG_Friends_RequestRichPresence).
+>  REQUIREMENT Retrieve the rich presence first by calling [GOG_Friends_RequestRichPresence](friends#gog_friends_requestrichpresence).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_IsUserInTheSameGame(userID)
-```
+> ```gml
+> GOG_Friends_IsUserInTheSameGame(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-bool
-```
+> [Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 
@@ -1259,385 +1310,409 @@ if(GOG_Friends_IsUserInformationAvailable(friendID))
 {
    if(GOG_Friends_IsUserInTheSameGame(friendID))
    {
-       //my friend is on same game, do something
+       //my friend is on the same game, do something
    }
 }
 ```
-  The code above provides a simple usage example.
+The code above provides a simple usage example.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_RequestFriendInvitationList">GOG_Friends_RequestFriendInvitationList
+# GOG_Friends_RequestFriendInvitationList
 
-  Performs a request for the user&#39;s list of incoming friend invitations.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for the user's list of incoming friend invitations.
+
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_RequestFriendInvitationList()
-```
+> ```gml
+> GOG_Friends_RequestFriendInvitationList()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_RequestFriendInvitationList"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RequestFriendInvitationList"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_RequestFriendInvitationList()
+GOG_Friends_RequestFriendInvitationList();
 ```
-  The code sample above starts task for requesting friends invitation data which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts task for requesting friends invitation data which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_RequestFriendInvitationList")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("RequestFriendInvitationList SUCCESS")
+    show_debug_message("RequestFriendInvitationList SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_RequestFriendList">GOG_Friends_RequestFriendList
+# GOG_Friends_RequestFriendList
 
-  Performs a request for the user&#39;s list of friends.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for the user's list of friends.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_RequestFriendList()
-```
+> ```gml
+> GOG_Friends_RequestFriendList()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_RequestFriendList"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RequestFriendList"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_RequestFriendList()
+GOG_Friends_RequestFriendList();
 ```
-  The code sample above starts task for requesting friends data which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts task for requesting friends data which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_RequestFriendList")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("RequestFriendList SUCCESS")
+    show_debug_message("RequestFriendList SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_RequestRichPresence">GOG_Friends_RequestRichPresence
+# GOG_Friends_RequestRichPresence
 
-  Performs a request for the user&#39;s rich presence.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+Performs a request for the user's rich presence.
+
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_RequestRichPresence(userID)
-```
+> ```gml
+> GOG_Friends_RequestRichPresence(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_RequestRichPresence"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RequestRichPresence"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_RequestRichPresence() 
+GOG_Friends_RequestRichPresence();
 ```
-  The code sample above starts task for requesting rich presence data which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts task for requesting rich presence data which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_RequestRichPresence")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("RequestRichPresence SUCCESS")
+    show_debug_message("RequestRichPresence SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_RequestSentFriendInvitationList">GOG_Friends_RequestSentFriendInvitationList
+# GOG_Friends_RequestSentFriendInvitationList
 
-  Performs a request for the user&#39;s list of outgoing friend invitations.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for the user's list of outgoing friend invitations.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_RequestSentFriendInvitationList()
-```
+> ```gml
+> GOG_Friends_RequestSentFriendInvitationList()
+> ```
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_RequestSentFriendInvitationList"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RequestSentFriendInvitationList"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_RequestSentFriendInvitationList() 
+GOG_Friends_RequestSentFriendInvitationList() ;
 ```
-  The code sample above starts task for requesting sent friendship invitation data which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts task for requesting sent friendship invitation data which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_RequestSentFriendInvitationList")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("RequestSentFriendInvitationList SUCCESS")
+    show_debug_message("RequestSentFriendInvitationList SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_RequestUserInformation">GOG_Friends_RequestUserInformation
+# GOG_Friends_RequestUserInformation
 
-  Performs a request for information about specified user.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function performs a request for information about a specified user.
+
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_RequestUserInformation(userID)
-```
+> ```gml
+> GOG_Friends_RequestUserInformation(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_RequestUserInformation"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RequestUserInformation"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_RequestUserInformation() 
+GOG_Friends_RequestUserInformation();
 ```
-  The code sample above starts task for requesting user information data which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts task for requesting user information data which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_RequestUserInformation")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("GOG_Friends_RequestUserInformation SUCCESS")
+    show_debug_message("GOG_Friends_RequestUserInformation SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_RespondToFriendInvitation">GOG_Friends_RespondToFriendInvitation
+# GOG_Friends_RespondToFriendInvitation
 
-  Responds to the friend invitation.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+This function responds to the friend invitation.
+
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-Discord_Core_Create(userID, accept)
-```
+> ```gml
+> GOG_Friends_RespondToFriendInvitation(userID, accept)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user who sent the friend invitation.|
-|accept|bool|True when accepting the invitation, false when declining.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user who sent the friend invitation.|
+|accept|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|True when accepting the invitation, false when declining.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_RespondToFriendInvitation"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-|accept|bool|true to accept invitation, false to refuse|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RespondToFriendInvitation"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+|accept|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|true to accept invitation, false to refuse.|
 
 <br>
 
@@ -1646,369 +1721,426 @@ Asynchronous Social Event
 ```gml
 GOG_Friends_RespondToFriendInvitation()
 ```
-  The code sample above starts task for responding to a pending invitation which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
-
-```gml
-if (async_load[? "type"] == "GOG_Friends_RespondToFriendInvitation") 
-{
-    if (ds_map_exists(async_load,"error"))
-    {
-        show_debug_message(async_load[?"error"])
-        exit
-    }
-
-    show_debug_message("RespondToFriendInvitation SUCCESS")
-}
-```
-  This code sample provides an example of handling the returned callback data.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GOG_Friends_SendFriendInvitation">GOG_Friends_SendFriendInvitation
-
-  Sends a friend invitation.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
-
-<br>
-
-**Syntax:**
-
-```gml
-GOG_Friends_SendFriendInvitation(userID)
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-
-<br>
-
-**Returns:**
-
-```gml
-undefined
-```
-
-<br>
-
-**Triggers:**
-
-```gml
-Asynchronous Social Event
-```
-
-|Key|Type|Description|
-|----|----|----|
-|type|string|`"GOG_Friends_SendFriendInvitation"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-
-<br>
-
-**Example:**
-
-```gml
-GOG_Friends_SendFriendInvitation (friendID)
-```
-  The code sample above starts task for sending a friend invitation which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
-
-```gml
-if(async_load[? "type"] == "GOG_Friends_SendFriendInvitation")
-{
-    if (ds_map_exists(async_load,"error"))
-    {
-        show_debug_message(async_load[?"error"])
-        exit
-    }
-
-    show_debug_message("SendFriendInvitationSUCCESS")
-}
-```
-  This code sample provides an example of handling the returned callback data.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GOG_Friends_SendInvitation">GOG_Friends_SendInvitation
-
-  Sends a game invitation without using the overlay.
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
-
-<br>
-
-**Syntax:**
-
-```gml
-GOG_Friends_SendInvitation(userID, connectionString)
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-|connectionString|string|The string which contains connection info with the limit of 4095 bytes.|
-
-<br>
-
-**Returns:**
-
-```gml
-undefined
-```
-
-<br>
-
-**Triggers:**
-
-```gml
-Asynchronous Social Event
-```
-
-|Key|Type|Description|
-|----|----|----|
-|type|string|`"GOG_Friends_RespondToFriendInvitation"`|
-|error|string|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
-|userID|[GalaxyID](User#GalaxyID)|The ID of the user.|
-|connectionString|string|connectionString|
-
-<br>
-
-**Example:**
-
-```gml
-GOG_Friends_SendInvitation(userID,connectionString)
-```
-  The code sample above starts task for sending a play invitation which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts task for responding to a pending invitation which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
 if (async_load[? "type"] == "GOG_Friends_RespondToFriendInvitation")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-    show_debug_message("SendInvitation SUCCESS")
+    show_debug_message("RespondToFriendInvitation SUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_SetDefaultAvatarCriteria">GOG_Friends_SetDefaultAvatarCriteria
+# GOG_Friends_SendFriendInvitation
 
-  Sets the default avatar criteria.
+This function sends a friend invitation.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_SetDefaultAvatarCriteria(defaultAvatarCriteria)
-```
+> ```gml
+> GOG_Friends_SendFriendInvitation(userID)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|defaultAvatarCriteria|real|The bit sum of default [AvatarType](#AvatarType).|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
-
-<br>
-
-**Example:**
-
-```gml
-GOG_Friends_SetDefaultAvatarCriteria(GOG_AVATAR_TYPE_SMALL)
-```
-  The code above provides a simple usage example.
-
-
-<br><br>
-
----
-
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
-
-# <a name="GOG_Friends_SetRichPresence">GOG_Friends_SetRichPresence
-
-  Sets the variable value under a specified name.
-  There are three keys that can be used:
-
-* `"status"` - The description visible in Galaxy Client with the limit of 3000 bytes.
-* `"metadata"` - The metadata that describes the status to other instances of the game with the limit of 2048 bytes.
-* `"connect"` - The string which contains connection info with the limit of 4095 bytes. It can be regarded as a passive version of [GOG_Friends_SendInvitation](#GOG_Friends_SendInvitation) because it allows friends that notice the rich presence to join a multiplayer game.
-
-  This is an asynchronous function that will trigger the an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
-
-<br>
-
-**Syntax:**
-
-```gml
-GOG_Friends_SetRichPresence(key, value)
-```
-
-|Argument|Type|Description|
-|----|----|----|
-|key|string|The name of the property of the user's rich presence (see above).|
-|value|string|The value of the property to set.|
-
-<br>
-
-**Returns:**
-
-```gml
-undefined
-```
+> N/A
 
 <br>
 
 **Triggers:**
 
-```gml
-Asynchronous Social Event
-```
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
 
 |Key|Type|Description|
 |----|----|----|
-|type|string|`"GOG_Friends_RespondToFriendInvitation"`|
-|error|string|Only if request failed|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_SendFriendInvitation"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_RespondToFriendInvitation()
+GOG_Friends_SendFriendInvitation(friendID);
 ```
-  The code sample above starts task for setting the rich presence value which results can be caught inside an [Async Social](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) event.
+The code sample above starts a task for sending a friend invitation which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 ```gml
-if (async_load[? "type"] == "GOG_Friends_SetRichPresence")
+if(async_load[? "type"] == "GOG_Friends_SendFriendInvitation")
 {
-    if (ds_map_exists(async_load,"error"))
+    if (ds_map_exists(async_load, "error"))
     {
-        show_debug_message(async_load[?"error"])
-        exit
+        show_debug_message(async_load[?"error"]);
+        exit;
     }
 
-   show_debug_message("SetRichPresence SUCCESS")
+    show_debug_message("SendFriendInvitationSUCCESS");
 }
 ```
-  This code sample provides an example of handling the returned callback data.
+This code sample provides an example of handling the returned callback data.
 
+<br>
 
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="GOG_Friends_ShowOverlayInviteDialog">GOG_Friends_ShowOverlayInviteDialog
+# GOG_Friends_SendInvitation
 
-  Shows game invitation dialog that allows to invite users to game.
+This function sends a game invitation without using the overlay.
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
 
-> **:information_source: NOTE**
->
-> For this call to work, the overlay needs to be initialized first. To check whether the overlay is initialized, call [GOG_Utils_GetOverlayState](Utils#GOG_Utils_GetOverlayState).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
 <br>
 
 **Syntax:**
 
-```gml
-GOG_Friends_ShowOverlayInviteDialog(connectionString)
-```
+> ```gml
+> GOG_Friends_SendInvitation(userID, connectionString)
+> ```
 
 |Argument|Type|Description|
 |----|----|----|
-|connectionString|string|The string which contains connection info with the limit of 4095 bytes.|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+|connectionString|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string which contains connection info with the limit of 4095 bytes.|
+
+<br>
+
+ <br>
 
 <br>
 
 **Returns:**
 
-```gml
-undefined
-```
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RespondToFriendInvitation"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The error message; only if request failed :eight_pointed_black_star: OPTIONAL|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user.|
+|connectionString|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|connectionString|
 
 <br>
 
 **Example:**
 
 ```gml
-GOG_Friends_ShowOverlayInviteDialog(connectionString)
+GOG_Friends_SendInvitation(userID, connectionString);
 ```
-  The code above provides a simple usage example.
+The code sample above starts task for sending a play invitation which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
 
+```gml
+if (async_load[? "type"] == "GOG_Friends_RespondToFriendInvitation")
+{
+    if (ds_map_exists(async_load, "error"))
+    {
+        show_debug_message(async_load[?"error"]);
+        exit;
+    }
 
-<br><br>
+    show_debug_message("SendInvitation SUCCESS");
+}
+```
+This code sample provides an example of handling the returned callback data.
+
+<br>
+
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="PersonaState">PersonaState
+# GOG_Friends_SetDefaultAvatarCriteria
 
-  These constants represent state of a user, are used with the following function calls:
+This function sets the default avatar criteria.
 
-* [GOG_Friends_GetFriendPersonaState](#GOG_Friends_GetFriendPersonaState)
+<br>
 
-|Persona State Constant|Description|
+**Syntax:**
+
+> ```gml
+> GOG_Friends_SetDefaultAvatarCriteria(defaultAvatarCriteria)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|defaultAvatarCriteria|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The bit sum of the default [AvatarType](friends#avatartype).|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+GOG_Friends_SetDefaultAvatarCriteria(GOG_AVATAR_TYPE_SMALL);
+```
+The code above provides a simple usage example.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# GOG_Friends_SetRichPresence
+
+This function sets the variable value under a specified name.
+There are three keys that can be used:
+
+* `"status"` - The description visible in Galaxy Client with the limit of 3000 bytes.
+* `"metadata"` - The metadata that describes the status to other instances of the game with the limit of 2048 bytes.
+* `"connect"` - The string which contains connection info with the limit of 4095 bytes. It can be regarded as a passive version of [GOG_Friends_SendInvitation](friends#gog_friends_sendinvitation) because it allows friends that notice the rich presence to join a multiplayer game.
+
+This is an asynchronous function that will trigger a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm) when the task is finished.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> GOG_Friends_SetRichPresence(key, value)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the property of the user's rich presence (see above).|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value of the property to set.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Triggers:**
+
+> [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+|Key|Type|Description|
+|----|----|----|
+|type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|`"GOG_Friends_RespondToFriendInvitation"`|
+|error|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Only if the request failed|
+
+<br>
+
+**Example:**
+
+```gml
+GOG_Friends_RespondToFriendInvitation();
+```
+The code sample above starts task for setting the rich presence value which results can be caught inside a [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm).
+
+```gml
+if (async_load[? "type"] == "GOG_Friends_SetRichPresence")
+{
+    if (ds_map_exists(async_load, "error"))
+    {
+        show_debug_message(async_load[?"error"]);
+        exit;
+    }
+
+   show_debug_message("SetRichPresence SUCCESS");
+}
+```
+This code sample provides an example of handling the returned callback data.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# GOG_Friends_ShowOverlayInviteDialog
+
+This function shows a game invitation dialog that allows to invite users to the game.
+
+> [!NOTE]
+>
+>  For this call to work, the overlay needs to be initialized first. To check whether the overlay is initialized, call [GOG_Utils_GetOverlayState](utils#gog_utils_getoverlaystate).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> GOG_Friends_ShowOverlayInviteDialog(connectionString)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|connectionString|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string which contains connection info with the limit of 4095 bytes.|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+**Example:**
+
+```gml
+GOG_Friends_ShowOverlayInviteDialog(connectionString);
+```
+The code above provides a simple usage example.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# PersonaState
+
+These constants represent the state of a user.
+
+These constants are referenced by the following functions:
+
+* [GOG_Friends_GetFriendPersonaState](friends#gog_friends_getfriendpersonastate)
+* [GOG_Friends_GetPersonaState](friends#gog_friends_getpersonastate)
+
+<br>
+
+|Member|Description|
 |----|----|
 |`GOG_PERSONA_STATE_OFFLINE`|User is not currently logged on.|
 |`GOG_PERSONA_STATE_ONLINE`|User is logged on.|
 
-
-<br><br>
+<br>
 
 ---
 
-<!-- Page HTML do not touch -->
-<a /><p align="right">[Back To Top](#top)</p>
+<p align="right"><a href="#top">Back To Top</a></p>
 
-# <a name="AvatarType">AvatarType
+# AvatarType
 
-  These constants represent type of an user avatar, are used with the following function calls:
+These constants represent the type of a user avatar. They are used as a bit mask sum in the return value of [GOG_Friends_GetDefaultAvatarCriteria](friends#gog_friends_getdefaultavatarcriteria).
 
-* [GOG_Friends_GetFriendAvatarImageID](#GOG_Friends_GetFriendAvatarImageID)
+These constants are referenced by the following functions:
 
-  and are also used as a bit mask sum in the return value of [GOG_Friends_GetDefaultAvatarCriteria](#GOG_Friends_GetDefaultAvatarCriteria).
+* [GOG_Friends_GetFriendAvatarImageID](friends#gog_friends_getfriendavatarimageid)
+* [GOG_Friends_GetFriendAvatarImageRGBA](friends#gog_friends_getfriendavatarimagergba)
+* [GOG_Friends_GetFriendAvatarUrl](friends#gog_friends_getfriendavatarurl)
+* [GOG_Friends_IsFriendAvatarImageRGBAAvailable](friends#gog_friends_isfriendavatarimagergbaavailable)
 
-|Avatar Type Constant|Description|
+<br>
+
+|Member|Description|
 |----|----|
 |`GOG_AVATAR_TYPE_NONE`|No avatar type specified.|
 |`GOG_AVATAR_TYPE_SMALL`|Avatar resolution size: 32x32.|
 |`GOG_AVATAR_TYPE_MEDIUM`|Avatar resolution size: 64x64.|
 |`GOG_AVATAR_TYPE_LARGE`|Avatar resolution size: 184x184.|
 
-
-<br><br>
+<br>
 
 ---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# FriendInvitationDetails
+
+This struct contains details about a friend invitation.
+
+This struct is referenced by the following functions:
+
+* [GOG_Friends_GetFriendInvitationByIndex](friends#gog_friends_getfriendinvitationbyindex)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|userID|[GalaxyID](user#galaxyid)|The ID of the user who sent the invitation.|
+|sendTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The time at which the friend invitation was sent.|
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# RichPresenceProperty
+
+A struct containing the property of a rich presence.
+
+This struct is referenced by the following functions:
+
+* [GOG_Friends_GetRichPresenceByIndex](friends#gog_friends_getrichpresencebyindex)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|key|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the property of the user's rich presence.|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The value of the property.|
+
+<br>
