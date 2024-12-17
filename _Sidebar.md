@@ -1,4 +1,4 @@
-* ### [GOG](home)
+* ### GOG
 * ### [Setup](setup)
 * ### Modules
   * ### [Apps](apps)
